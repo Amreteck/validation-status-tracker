@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Validation status tracker</title><meta name="claude:search" content="An editable project status tracker for equipment qualification, process validation and equipment periodic review documents. People update each document's status, dates and owner, add equipment or documents, and set periodic review schedules. It looks like a lab dashboard with a deep blue header of key figures, a qualification lifecycle matrix, a process validation timeline and filterable tables. Also known as a validation master tracker, IQ OQ PQ status board or CQV dashboard."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet"><style id="css">:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f26);--panel:light-dark(#f3f5fa,#0e1a3d);--line:light-dark(#d9deea,#22305a);--ink:light-dark(#0b1f4b,#e8ecf7);--mute:light-dark(#56607a,#9aa6c6);--band:#0b1f4b;--acc:#e0115f;--accs:light-dark(#e0115f,#ff4d8d);
+--ok:light-dark(#2457c5,#6f9bff);--ir:light-dark(#7b4fd0,#b39bff);--ip:light-dark(#d98b00,#ffc24d);--ns:light-dark(#a7afc2,#4a5677);--oh:light-dark(#5b6478,#8a93a8);--late:var(--accs)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:700;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;max-width:20ch}
+h2{font-size:clamp(20px,2.4vw,26px)}
+h3{font-size:17px}
+.band{padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--band);color:#fff}
+.top .kick{color:#b9c6e8;font-size:15px;margin:0 0 10px}
+.top p.sub{color:#cfd8f0;max-width:70ch;margin:14px 0 0;font-size:15px}
+.top b{color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin-top:28px}
+.kpi{background:rgba(255,255,255,.07);border-radius:10px;padding:14px 16px}
+.kpi .n{font:700 clamp(30px,4vw,44px)/1 "Red Hat Display",sans-serif;display:block}
+.kpi .l{font-size:14px;color:#cfd8f0;display:block;margin-top:6px}
+.kpi.hot{background:var(--acc)}.kpi.hot .l{color:#fff}
+.save{margin-top:16px;font-size:14px;color:#b9c6e8;min-height:22px}
+.save.warn{color:#ffb3cd}
+.grid2{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(16px,3vw,32px)}
+@media(max-width:960px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border-radius:12px;padding:clamp(14px,2.2vw,24px)}
+.panel>h2,.panel>h3{margin-bottom:4px}
+.note{color:var(--mute);font-size:14px;margin:4px 0 14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th{font-weight:500;color:var(--mute);font-size:14px;text-align:left;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle;font-size:15px}
+.mx{min-width:600px}.mx td:first-child{min-width:12em}.mx td,.mx th{text-align:center;padding:7px 6px}
+.mx td:first-child,.mx th:first-child{text-align:left}
+.mx button.lnk{font:500 15px "Red Hat Text",sans-serif;color:var(--ink);background:none;border:0;padding:6px 0;text-align:left;cursor:pointer;min-height:36px}
+.mx button.lnk:hover{color:var(--accs);text-decoration:underline}
+.dot{display:inline-block;width:18px;height:18px;border-radius:50%;vertical-align:middle}
+.na{color:var(--line)}
+.s-ok{background:var(--ok)}.s-ir{background:var(--ir)}.s-ip{background:var(--ip)}.s-ns{background:var(--ns)}.s-oh{background:var(--oh)}.s-late{background:var(--late)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin-top:12px}
+.key span{display:inline-flex;align-items:center;gap:6px}.key .dot{width:12px;height:12px}
+.pbar{display:flex;align-items:center;gap:8px;min-width:110px}
+.pbar i{flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden;display:block}
+.pbar i b{display:block;height:100%;background:var(--ok)}
+.pbar span{font-size:14px;color:var(--mute);width:3.2em;text-align:right}
+.side{display:grid;gap:clamp(16px,3vw,24px);align-content:start}
+.stk{margin:12px 0 4px}
+.stk .lab{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px;gap:8px}
+.stk .lab span{color:var(--mute)}
+.stk .bar{display:flex;height:26px;border-radius:6px;overflow:hidden;background:var(--line)}
+.stk .bar i{display:block;height:100%}
+.tl{margin-top:10px}
+.tl .row{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:10px;align-items:center;padding:6px 0;font-size:14px}
+.tl .trk{position:relative;height:22px;border-left:1px solid var(--line)}
+.tl .span{position:absolute;top:9px;height:4px;background:var(--ok);opacity:.45;border-radius:2px}
+.tl .pt{position:absolute;top:5px;width:12px;height:12px;margin-left:-6px;border-radius:50%;border:2px solid var(--panel)}
+.tl .ax{position:relative;height:20px;font-size:13px;color:var(--mute)}
+.tl .ax span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.work{border-top:1px solid var(--line)}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:2px solid var(--line);margin:18px 0 16px}
+.tabs button{font:500 16px "Red Hat Text",sans-serif;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:10px 14px;min-height:44px;color:var(--mute);cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--acc)}
+.bar2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.bar2 .sp{flex:1}
+input,select,textarea{font:16px "Red Hat Text",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px}
+textarea{width:100%;min-height:80px}
+#q{flex:1 1 220px}
+.bar2 select{flex:0 1 auto;max-width:100%}
+button.b{font:500 15px "Red Hat Text",sans-serif;border-radius:8px;padding:8px 14px;min-height:44px;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+button.b.p{background:var(--band);color:#fff;border-color:var(--band)}
+:root[data-theme=dark] button.b.p{background:#2a4bb0;border-color:#2a4bb0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) button.b.p{background:#2a4bb0;border-color:#2a4bb0}}
+button.b.d{color:var(--accs);border-color:var(--accs)}
+button.b:disabled{opacity:.45;cursor:default}
+button.sm{font:500 14px "Red Hat Text",sans-serif;background:none;border:1px solid var(--line);border-radius:6px;padding:6px 10px;min-height:36px;color:var(--ink);cursor:pointer}
+:focus-visible{outline:3px solid var(--accs);outline-offset:2px}
+.gh td{background:var(--panel);padding:10px 8px;padding-inline-start:8px!important}
+.gh .gl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.gh .gl strong{font:700 16px "Red Hat Display",sans-serif}
+.gh .gl em{font-style:normal;color:var(--mute);font-size:14px}
+.gh .gl .sp{flex:1}
+td.dn{font-weight:700;white-space:nowrap}
+td .sub2{display:block;color:var(--mute);font-size:13px}
+select.st{min-height:38px;padding:5px 8px;font-size:15px;border-left:6px solid var(--ns)}
+select.st.k-ok{border-left-color:var(--ok)}select.st.k-ir{border-left-color:var(--ir)}select.st.k-ip{border-left-color:var(--ip)}select.st.k-oh{border-left-color:var(--oh)}
+.late{color:var(--accs);font-weight:700}
+.chip{display:inline-block;padding:2px 10px;border-radius:20px;font-size:14px;font-weight:500;white-space:nowrap}
+.chip.late{background:var(--acc);color:#fff}.chip.soon{background:var(--ip);color:#1a1200}.chip.ok{background:var(--ok);color:#fff}.chip.unset{background:var(--line);color:var(--ink)}
+.empty{padding:28px;text-align:center;color:var(--mute)}
+.log{list-style:none;margin:0;padding:0}
+.log li{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.log time{color:var(--mute)}
+dialog{border:0;border-radius:14px;padding:0;width:min(640px,calc(100vw - 24px));background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(7,15,38,.55)}
+dialog form{padding:22px}
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;margin:16px 0}
+.fg label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.fg .w{grid-column:1/-1}
+@media(max-width:520px){.fg{grid-template-columns:minmax(0,1fr)}}
+.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.acts .sp{flex:1}
+footer{color:var(--mute);font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack tr.gh{padding:0}.stack tr:not(.gh){border-bottom:1px solid var(--line)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body><div id="app"></div><script id="data" type="application/json">{"v":1,"asOf":"2026-12-01","updated":"","meta":{"kick":"Example site · Qualification and validation life cycle","sop":"SOP-0100","sopName":"Qualification and Validation Procedure","plan":"VMP-001","planName":"Site Validation Master Plan","asOfLabel":"Sample data as of","pvNote":"Approval dates for each work package, Product X oral tablets.","source":"All equipment, documents, names and dates on this page are made-up sample data. Edits are saved in your own browser only; use Export CSV for backups and Excel."},"equipment":[{"id":"e1","name":"HPLC system (LC-101)","risk":"High","interval":"12","lastReview":"2026-07-21"},{"id":"e2","name":"Steam autoclave (AC-02)","risk":"High","interval":"12","lastReview":""},{"id":"e3","name":"Stability chamber (SC-05)","risk":"Medium","interval":"24","lastReview":"2025-01-09"},{"id":"e4","name":"Purified water system","risk":"High","interval":"12","lastReview":""},{"id":"e5","name":"Tablet press (TP-03)","risk":"High","interval":"12","lastReview":""},{"id":"e6","name":"Fluid bed dryer (FBD-01)","risk":"Medium","interval":"24","lastReview":"2025-10-10"},{"id":"e7","name":"Blister packaging line","risk":"Medium","interval":"24","lastReview":""},{"id":"e8","name":"Analytical balance (BAL-07)","risk":"Low","interval":"36","lastReview":"2025-07-03"},{"id":"e9","name":"Environmental monitoring system","risk":"High","interval":"12","lastReview":"2026-02-13"},{"id":"e10","name":"Label printer (LP-04)","risk":"Low","interval":"36","lastReview":""}],"groups":[{"id":"g1","name":"Process validation plan"},{"id":"g2","name":"Cleaning validation"},{"id":"g3","name":"Granulation and drying PPQ"},{"id":"g4","name":"Compression and coating PPQ"},{"id":"g5","name":"Packaging PPQ"},{"id":"g6","name":"Process validation report"}],"docs":[{"id":"d1","area":"EQ","parent":"e1","docNo":"VAL-HPLC-QPRA-001","type":"QPRA","title":"HPLC system Qualification Plan and Risk Assessment","sops":"SOP-0100","status":"Complete","date":"2026-03-10","due":"","owner":"A. Rivera","notes":""},{"id":"d2","area":"EQ","parent":"e1","docNo":"VAL-HPLC-URS-002","type":"URS","title":"HPLC system User Requirements Specification","sops":"SOP-0100","status":"Complete","date":"2026-03-24","due":"","owner":"A. Rivera","notes":""},{"id":"d3","area":"EQ","parent":"e1","docNo":"VAL-HPLC-IQOQ-003","type":"IQ/OQ","title":"HPLC system Installation and Operational Qualification Protocol","sops":"SOP-0100, WI-0210","status":"Complete","date":"2026-05-12","due":"","owner":"A. Rivera","notes":""},{"id":"d4","area":"EQ","parent":"e1","docNo":"VAL-HPLC-PQ-004","type":"PQ","title":"HPLC system Performance Qualification Protocol","sops":"SOP-0100, WI-0210","status":"Complete","date":"2026-06-30","due":"","owner":"A. Rivera","notes":""},{"id":"d5","area":"EQ","parent":"e1","docNo":"VAL-HPLC-QSR-005","type":"QSR","title":"HPLC system Qualification Summary Report","sops":"SOP-0100","status":"Complete","date":"2026-07-21","due":"","owner":"A. Rivera","notes":""},{"id":"d6","area":"EQ","parent":"e2","docNo":"VAL-AUTO-QPRA-001","type":"QPRA","title":"Steam autoclave Qualification Plan and Risk Assessment","sops":"SOP-0100","status":"Complete","date":"2026-04-02","due":"","owner":"J. Patel","notes":""},{"id":"d7","area":"EQ","parent":"e2","docNo":"VAL-AUTO-URS-002","type":"URS","title":"Steam autoclave User Requirements Specification","sops":"SOP-0100","status":"Complete","date":"2026-04-15","due":"","owner":"J. Patel","notes":""},{"id":"d8","area":"EQ","parent":"e2","docNo":"VAL-AUTO-IQ-003","type":"IQ","title":"Steam autoclave Installation Qualification Protocol","sops":"SOP-0100, WI-0211","status":"Complete","date":"2026-06-03","due":"","owner":"J. Patel","notes":""},{"id":"d9","area":"EQ","parent":"e2","docNo":"VAL-AUTO-OQ-004","type":"OQ","title":"Steam autoclave Operational Qualification Protocol","sops":"SOP-0100, WI-0211","status":"Complete","date":"2026-07-08","due":"","owner":"J. Patel","notes":""},{"id":"d10","area":"EQ","parent":"e2","docNo":"VAL-AUTO-PQ-005","type":"PQ","title":"Steam autoclave Performance Qualification Protocol","sops":"SOP-0100, WI-0211","status":"In review","date":"","due":"2026-12-19","owner":"J. Patel","notes":""},{"id":"d11","area":"EQ","parent":"e2","docNo":"VAL-AUTO-QSR-006","type":"QSR","title":"Steam autoclave Qualification Summary Report","sops":"SOP-0100","status":"Not started","date":"","due":"2027-01-30","owner":"J. Patel","notes":""},{"id":"d12","area":"EQ","parent":"e3","docNo":"VAL-STAB-QPRA-001","type":"QPRA","title":"Stability chamber Qualification Plan and Risk Assessment","sops":"SOP-0100","status":"Complete","date":"2025-10-06","due":"","owner":"M. Chen","notes":""},{"id":"d13","area":"EQ","parent":"e3","docNo":"VAL-STAB-IOQ-002","type":"IOQ","title":"Stability chamber Installation and Operational Qualification Protocol","sops":"SOP-0100, WI-0212","status":"Complete","date":"2025-11-20","due":"","owner":"M. Chen","notes":""},{"id":"d14","area":"EQ","parent":"e3","docNo":"VAL-STAB-PQ-003","type":"PQ","title":"Stability chamber Performance Qualification Protocol","sops":"SOP-0100, WI-0212","status":"Complete","date":"2025-12-18","due":"","owner":"M. Chen","notes":""},{"id":"d15","area":"EQ","parent":"e3","docNo":"VAL-STAB-QSR-004","type":"QSR","title":"Stability chamber Qualification Summary Report","sops":"SOP-0100","status":"Complete","date":"2026-01-09","due":"","owner":"M. Chen","notes":""},{"id":"d16","area":"EQ","parent":"e4","docNo":"VAL-PWS-QPRA-001","type":"QPRA","title":"Purified water system Qualification Plan and Risk Assessment","sops":"SOP-0100","status":"Complete","date":"2026-05-04","due":"","owner":"S. Okafor","notes":""},{"id":"d17","area":"EQ","parent":"e4","docNo":"VAL-PWS-URS-002","type":"URS","title":"Purified water system User Requirements Specification","sops":"SOP-0100","status":"Complete","date":"2026-05-20","due":"","owner":"S. Okafor","notes":""},{"id":"d18","area":"EQ","parent":"e4","docNo":"VAL-PWS-IQ-003","type":"IQ","title":"Purified water system Installation Qualification Protocol","sops":"SOP-0100, WI-0213","status":"Complete","date":"2026-08-11","due":"","owner":"S. Okafor","notes":""},{"id":"d19","area":"EQ","parent":"e4","docNo":"VAL-PWS-OQ-004","type":"OQ","title":"Purified water system Operational Qualification Protocol","sops":"SOP-0100, WI-0213","status":"In progress","date":"","due":"2026-11-27","owner":"S. Okafor","notes":""},{"id":"d20","area":"EQ","parent":"e4","docNo":"VAL-PWS-PQ-005","type":"PQ","title":"Purified water system Performance Qualification Protocol","sops":"SOP-0100, WI-0213","status":"Not started","date":"","due":"2027-03-31","owner":"S. Okafor","notes":""},{"id":"d21","area":"EQ","parent":"e4","docNo":"VAL-PWS-QSR-006","type":"QSR","title":"Purified water system Qualification Summary Report","sops":"SOP-0100","status":"Not started","date":"","due":"2027-04-30","owner":"S. Okafor","notes":""},{"id":"d22","area":"EQ","parent":"e5","docNo":"VAL-TABP-QPRA-001","type":"QPRA","title":"Tablet press Qualification Plan and Risk Assessment","sops":"SOP-0100","status":"Complete","date":"2026-06-15","due":"","owner":"A. Rivera","notes":""},{"id":"d23","area":"EQ","parent":"e5","docNo":"VAL-TABP-URS-002","type":"URS","title":"Tablet press User Requirements Specification","sops":"SOP-0100","status":"Complete","date":"2026-07-01","due":"","owner":"A. Rivera","notes":""},{"id":"d24","area":"EQ","parent":"e5","docNo":"VAL-TABP-IQOQ-003","type":"IQ/OQ","title":"Tablet press Installation and Operational Qualification Protocol","sops":"SOP-0100, WI-0214","status":"In progress","date":"","due":"2027-01-15","owner":"A. Rivera","notes":""},{"id":"d25","area":"EQ","parent":"e5","docNo":"VAL-TABP-QSR-004","type":"QSR","title":"Tablet press Qualification Summary Report","sops":"SOP-0100","status":"Not started","date":"","due":"2027-02-26","owner":"A. Rivera","notes":""},{"id":"d26","area":"EQ","parent":"e6","docNo":"VAL-FBD-QPRA-001","type":"QPRA","title":"Fluid bed dryer Qualification Plan and Risk Assessment","sops":"SOP-0100","status":"Complete","date":"2025-08-04","due":"","owner":"J. Patel","notes":""},{"id":"d27","area":"EQ","parent":"e6","docNo":"VAL-FBD-IOQ-002","type":"IOQ","title":"Fluid bed dryer Installation and Operational Qualification Protocol","sops":"SOP-0100, WI-0215","status":"Complete","date":"2025-09-22","due":"","owner":"J. Patel","notes":""},{"id":"d28","area":"EQ","parent":"e6","docNo":"VAL-FBD-QSR-003","type":"QSR","title":"Fluid bed dryer Qualification Summary Report","sops":"SOP-0100","status":"Complete","date":"2025-10-10","due":"","owner":"J. Patel","notes":""},{"id":"d29","area":"EQ","parent":"e7","docNo":"VAL-BLIS-QPRA-001","type":"QPRA","title":"Blister packaging line Qualification Plan and Risk Assessment","sops":"SOP-0100","status":"Complete","date":"2026-09-01","due":"","owner":"M. Chen","notes":""},{"id":"d30","area":"EQ","parent":"e7","docNo":"VAL-BLIS-URS-002","type":"URS","title":"Blister packaging line User Requirements Specification","sops":"SOP-0100","status":"In review","date":"","due":"2026-12-12","owner":"M. Chen","notes":""},{"id":"d31","area":"EQ","parent":"e7","docNo":"VAL-BLIS-COM-003","type":"COM","title":"Blister packaging line Commissioning Protocol","sops":"SOP-0100, WI-0216","status":"Not started","date":"","due":"2027-02-12","owner":"M. Chen","notes":""},{"id":"d32","area":"EQ","parent":"e8","docNo":"VAL-BAL-QPRA-001","type":"QPRA","title":"Analytical balance Qualification Plan and Risk Assessment","sops":"SOP-0100","status":"Complete","date":"2025-06-02","due":"","owner":"S. Okafor","notes":""},{"id":"d33","area":"EQ","parent":"e8","docNo":"VAL-BAL-IOQ-002","type":"IOQ","title":"Analytical balance Installation and Operational Qualification Protocol","sops":"SOP-0100, WI-0217","status":"Complete","date":"2025-06-20","due":"","owner":"S. Okafor","notes":""},{"id":"d34","area":"EQ","parent":"e8","docNo":"VAL-BAL-QSR-003","type":"QSR","title":"Analytical balance Qualification Summary Report","sops":"SOP-0100","status":"Complete","date":"2025-07-03","due":"","owner":"S. Okafor","notes":""},{"id":"d35","area":"EQ","parent":"e9","docNo":"VAL-EMS-QPRA-001","type":"QPRA","title":"Environmental monitoring system Qualification Plan and Risk Assessment","sops":"SOP-0100","status":"Complete","date":"2025-11-03","due":"","owner":"A. Rivera","notes":""},{"id":"d36","area":"EQ","parent":"e9","docNo":"VAL-EMS-IQOQPQ-002","type":"IQ/OQ/PQ","title":"Environmental monitoring system Installation, Operational and Performance Qualification Protocol","sops":"SOP-0100, WI-0218","status":"Complete","date":"2026-01-28","due":"","owner":"A. Rivera","notes":""},{"id":"d37","area":"EQ","parent":"e9","docNo":"VAL-EMS-QSR-003","type":"QSR","title":"Environmental monitoring system Qualification Summary Report","sops":"SOP-0100","status":"Complete","date":"2026-02-13","due":"","owner":"A. Rivera","notes":""},{"id":"d38","area":"EQ","parent":"e10","docNo":"VAL-LBLP-QPRA-001","type":"QPRA","title":"Label printer Qualification Plan and Risk Assessment","sops":"SOP-0100","status":"Complete","date":"2026-02-09","due":"","owner":"J. Patel","notes":""},{"id":"d39","area":"EQ","parent":"e10","docNo":"VAL-LBLP-IOQ-002","type":"IOQ","title":"Label printer Installation and Operational Qualification Protocol","sops":"SOP-0100, WI-0219","status":"On hold","date":"","due":"","owner":"J. Patel","notes":"Waiting for vendor firmware update"},{"id":"d40","area":"EQ","parent":"e10","docNo":"VAL-LBLP-QSR-003","type":"QSR","title":"Label printer Qualification Summary Report","sops":"SOP-0100","status":"Not started","date":"","due":"","owner":"J. Patel","notes":""},{"id":"d41","area":"PV","parent":"g1","docNo":"VAL-PV-PVP-001","type":"PVP","title":"Process Validation Plan for Product X oral tablets","desc":"","sops":"SOP-0100, SOP-0115","status":"Complete","date":"2026-04-20","due":"","owner":"J. Patel","notes":""},{"id":"d42","area":"PV","parent":"g2","docNo":"VAL-CV-PRT-001","type":"Protocol","title":"Cleaning Validation Protocol, shared granulation equipment","desc":"","sops":"SOP-0100, SOP-0115","status":"Complete","date":"2026-05-18","due":"","owner":"A. Rivera","notes":""},{"id":"d43","area":"PV","parent":"g2","docNo":"VAL-CV-RUN-001","type":"Execution","title":"Cleaning validation runs 1–3","desc":"","sops":"SOP-0100, SOP-0115","status":"Complete","date":"2026-07-14","due":"","owner":"A. Rivera","notes":""},{"id":"d44","area":"PV","parent":"g2","docNo":"VAL-CV-QSR-002","type":"QSR","title":"Cleaning Validation Summary Report","desc":"","sops":"SOP-0100, SOP-0115","status":"Complete","date":"2026-08-05","due":"","owner":"A. Rivera","notes":""},{"id":"d45","area":"PV","parent":"g3","docNo":"VAL-PPQ-PRT-001","type":"PPQ","title":"Granulation and Drying PPQ Protocol","desc":"","sops":"SOP-0100, SOP-0115","status":"Complete","date":"2026-08-24","due":"","owner":"J. Patel","notes":""},{"id":"d46","area":"PV","parent":"g3","docNo":"VAL-PPQ-RUN-001","type":"Execution","title":"PPQ batches 1–3, granulation and drying","desc":"","sops":"SOP-0100, SOP-0115","status":"In progress","date":"","due":"2026-12-05","owner":"J. Patel","notes":""},{"id":"d47","area":"PV","parent":"g3","docNo":"VAL-PPQ-QSR-002","type":"QSR","title":"Granulation and Drying PPQ Summary Report","desc":"","sops":"SOP-0100, SOP-0115","status":"Not started","date":"","due":"2027-01-22","owner":"J. Patel","notes":""},{"id":"d48","area":"PV","parent":"g4","docNo":"VAL-PPQ-PRT-003","type":"PPQ","title":"Compression and Coating PPQ Protocol","desc":"","sops":"SOP-0100, SOP-0115","status":"In review","date":"","due":"2026-12-18","owner":"A. Rivera","notes":""},{"id":"d49","area":"PV","parent":"g4","docNo":"VAL-PPQ-RUN-003","type":"Execution","title":"PPQ batches 1–3, compression and coating","desc":"","sops":"SOP-0100, SOP-0115","status":"Not started","date":"","due":"2027-02-19","owner":"A. Rivera","notes":""},{"id":"d50","area":"PV","parent":"g5","docNo":"VAL-PPQ-PRT-005","type":"PPQ","title":"Blister Packaging PPQ Protocol","desc":"","sops":"SOP-0100, SOP-0115","status":"Not started","date":"","due":"2027-03-12","owner":"J. Patel","notes":""},{"id":"d51","area":"PV","parent":"g6","docNo":"VAL-PV-QSR-001","type":"QSR","title":"Process Validation Report for Product X oral tablets","desc":"","sops":"SOP-0100, SOP-0115","status":"Not started","date":"","due":"2027-04-30","owner":"A. Rivera","notes":""}],"log":[]}</script><script id="code">{
+const $=s=>document.querySelector(s);
+const HEAD="<meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Validation status tracker</title><meta name=\"claude:search\" content=\"An editable project status tracker for equipment qualification, process validation and equipment periodic review documents. People update each document's status, dates and owner, add equipment or documents, and set periodic review schedules. It looks like a lab dashboard with a deep blue header of key figures, a qualification lifecycle matrix, a process validation timeline and filterable tables. Also known as a validation master tracker, IQ OQ PQ status board or CQV dashboard.\"><link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin><link href=\"https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500;700&display=swap\" rel=\"stylesheet\">";
+const STATUSES=['Not started','In progress','In review','Complete','On hold'];
+const SK={'Not started':'ns','In progress':'ip','In review':'ir','Complete':'ok','On hold':'oh'};
+const KN={ok:'complete',ir:'in review',ip:'in progress',ns:'not started',oh:'on hold',late:'overdue'};
+const STAGES=['Plan & risk','URS','IQ','OQ','PQ','Report'];
+const STAGE_OF={QPRA:['Plan & risk'],URS:['URS'],IQ:['IQ'],COM:['IQ'],OQ:['OQ'],IOQ:['IQ','OQ'],'IQ/OQ':['IQ','OQ'],'IQ/OQ/PQ':['IQ','OQ','PQ'],PQ:['PQ'],QSR:['Report'],'IOQ and Report':['IQ','OQ','Report']};
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const TODAY=iso(new Date());
+const pd=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d||1)};
+const fd=s=>{if(!s)return '';const d=pd(s);return d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear()};
+const addM=(s,n)=>{const d=pd(s);const day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+Number(n));const last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();d.setDate(Math.min(day,last));return iso(d)};
+const days=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const stamp=()=>{const d=new Date();return iso(d)+' '+pad(d.getHours())+':'+pad(d.getMinutes())};
+const fstamp=s=>s?fd(s.slice(0,10))+(s.length>10?', '+s.slice(11):''):'';
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+let S=JSON.parse($('#data').textContent);
+let localOnly=false;
+try{const L=JSON.parse(localStorage.getItem('vt-state')||'null');if(L&&L.docs&&(L.updated||'')>(S.updated||'')){S=L;localOnly=true}}catch(e){}
+let U={tab:'eq',q:'',st:'',ty:'',par:''};
+try{Object.assign(U,JSON.parse(sessionStorage.getItem('vt-ui')||'{}'))}catch(e){}
+const h0=location.hash.slice(1);if(['eq','pv','review','log'].includes(h0))U.tab=h0;
+const keepUI=()=>{try{sessionStorage.setItem('vt-ui',JSON.stringify(U))}catch(e){}};
+
+const art=window.claude&&window.claude.use?Promise.resolve(window.claude.use('artifact')).catch(()=>null):Promise.resolve(null);
+const dls=window.claude&&window.claude.use?Promise.resolve(window.claude.use('downloads')).catch(()=>null):Promise.resolve(null);
+
+const SITE=!(window.claude&&window.claude.use);
+const META=Object.assign({kick:'Atlanta site · Qualification and validation life cycle',sop:'SOP-00026',sopName:'Qualification and Validation Procedure',plan:'PRA-00005',planName:'Site Validation Master Plan',asOfLabel:'Workbook status as of',pvNote:'Approval dates for each work package, 14 mL syringe G-System.',source:'Source: Qualification and Validation Projects Activities Status workbook (Equipment Qualification & SOP, Process Validation, Equipment Periodic Review sheets). Documents are tracked here; the approved records stay in the d.3 system.'},S.meta||{});
+const eqById=id=>S.equipment.find(e=>e.id===id);
+const gById=id=>S.groups.find(g=>g.id===id);
+const parentOf=d=>d.area==='EQ'?eqById(d.parent):gById(d.parent);
+const pname=d=>(parentOf(d)||{}).name||'(none)';
+const late=d=>!!d.due&&d.status!=='Complete'&&d.due<TODAY;
+const kind=d=>late(d)?'late':SK[d.status]||'ns';
+const agg=ds=>{if(ds.some(late))return 'late';if(ds.every(d=>d.status==='Complete'))return 'ok';for(const k of['In review','In progress','On hold'])if(ds.some(d=>d.status===k))return SK[k];return 'ns'};
+const docsOf=id=>S.docs.filter(d=>d.parent===id);
+const rev=e=>{const ds=docsOf(e.id).map(d=>d.date).filter(Boolean).sort();const base=e.lastReview||ds[ds.length-1]||'';const next=base&&e.interval?addM(base,e.interval):'';let f='unset';if(next){const k=days(TODAY,next);f=k<0?'late':k<=90?'soon':'ok'}return{base,next,f,fromDocs:!e.lastReview&&!!base}};
+
+/* ---------- header band ---------- */
+function top(){
+  const n=S.docs.length,done=S.docs.filter(d=>d.status==='Complete').length,pct=n?Math.round(done/n*100):0;
+  const act=S.docs.filter(d=>d.status==='In progress'||d.status==='In review').length;
+  const lt=S.docs.filter(late).length;
+  const R=S.equipment.map(rev),due=R.filter(r=>r.f==='late'||r.f==='soon').length,unset=R.filter(r=>r.f==='unset').length;
+  const title=n&&done===n?`All ${n} validation documents are complete`:`${done} of ${n} validation documents complete`;
+  return `<header class="band top"><div class="wrap">
+  <p class="kick">${esc(META.kick)}</p>
+  <h1>${esc(title)}</h1>
+  <p class="sub">Covers ${S.equipment.length} equipment items and ${S.groups.length} process validation work packages, under <b>${esc(META.sop)}</b> ${esc(META.sopName)} and <b>${esc(META.plan)}</b> ${esc(META.planName)}. ${esc(META.asOfLabel)} ${esc(fd(S.asOf))}.</p>
+  <div class="kpis">
+   <div class="kpi"><span class="n">${pct}%</span><span class="l">complete (${done} of ${n} documents)</span></div>
+   <div class="kpi"><span class="n">${act}</span><span class="l">in progress or in review</span></div>
+   <div class="kpi${lt?' hot':''}"><span class="n">${lt}</span><span class="l">overdue against due date</span></div>
+   <div class="kpi${R.some(r=>r.f==='late')?' hot':''}"><span class="n">${due}</span><span class="l">periodic reviews due in 90 days or overdue · ${unset} not scheduled</span></div>
+  </div>
+  <div class="save" id="save" role="status">${esc(S.updated?(localOnly?'Saved in this browser only, ':'Last saved ')+fstamp(S.updated):(SITE?'No edits yet. Changes you make are saved in this browser.':'No edits yet. Changes you make here are saved to this page.'))}${SITE&&localOnly?' <button class="sm" data-act="reset" style="color:#fff;border-color:#b9c6e8">Reset to original data</button>':''}</div>
+  </div></header>`;
+}
+
+/* ---------- lifecycle matrix ---------- */
+function matrix(){
+  const rows=S.equipment.map(e=>{
+    const ds=docsOf(e.id),dn=ds.filter(d=>d.status==='Complete').length,p=ds.length?Math.round(dn/ds.length*100):0;
+    const cells=STAGES.map(st=>{const m=ds.filter(d=>(STAGE_OF[d.type]||[]).includes(st));if(!m.length)return '<td class="na" aria-label="not applicable">–</td>';
+      const k=agg(m);return `<td><span class="dot s-${k}" title="${esc(st+': '+m.map(d=>d.docNo+' ('+d.status+')').join(', '))}"></span></td>`}).join('');
+    return `<tr><td><button class="lnk" data-act="focus" data-id="${esc(e.id)}">${esc(e.name)}</button></td>${cells}<td><div class="pbar"><i><b style="width:${p}%"></b></i><span>${p}%</span></div></td></tr>`}).join('');
+  return `<div class="panel"><h2>Qualification life cycle by equipment</h2>
+  <p class="note">One dot per stage, coloured by its documents' status. Select an equipment name to see its documents.</p>
+  <div class="scroll"><table class="mx"><thead><tr><th>Equipment</th>${STAGES.map(s=>`<th>${esc(s)}</th>`).join('')}<th>Done</th></tr></thead><tbody>${rows||'<tr><td colspan="8" class="empty">No equipment yet.</td></tr>'}</tbody></table></div>
+  <div class="key">${[['ok','Complete'],['ir','In review'],['ip','In progress'],['ns','Not started'],['oh','On hold'],['late','Overdue']].map(([k,l])=>`<span><i class="dot s-${k}"></i>${l}</span>`).join('')}</div></div>`;
+}
+
+/* ---------- side charts ---------- */
+function stack(label,ds){
+  const n=ds.length,segs=['ok','ir','ip','oh','ns','late'].map(k=>[k,ds.filter(d=>kind(d)===k).length]).filter(x=>x[1]);
+  const done=ds.filter(d=>d.status==='Complete').length;
+  return `<div class="stk"><div class="lab"><b>${esc(label)}</b><span>${done} of ${n} complete</span></div><div class="bar" role="img" aria-label="${esc(label)}: ${segs.map(([k,c])=>c+' '+KN[k]).join(', ')}">${segs.map(([k,c])=>`<i class="s-${k}" style="width:${c/n*100}%" title="${c}"></i>`).join('')}</div></div>`;
+}
+function timeline(){
+  const pv=S.docs.filter(d=>d.area==='PV'&&d.date);
+  if(!pv.length)return '<p class="note">No dated process validation documents yet.</p>';
+  const ds=pv.map(d=>d.date).sort();let a=pd(ds[0]);a=new Date(a.getFullYear(),a.getMonth(),1);let b=pd(ds[ds.length-1]);b=new Date(b.getFullYear(),b.getMonth()+1,1);
+  const span=b-a,x=s=>(pd(s)-a)/span*100;
+  const rows=S.groups.map(g=>{const m=pv.filter(d=>d.parent===g.id).sort((p,q)=>p.date<q.date?-1:1);if(!m.length)return '';
+    const l=x(m[0].date),r=x(m[m.length-1].date);
+    return `<div class="row"><span>${esc(g.name)}</span><div class="trk"><i class="span" style="left:${l}%;width:${Math.max(r-l,.5)}%"></i>${m.map(d=>`<i class="pt s-${kind(d)}" style="left:${x(d.date)}%" title="${esc(d.docNo+' · '+fd(d.date))}"></i>`).join('')}</div></div>`}).join('');
+  const ticks=[];for(let t=new Date(a);t<=b;t.setMonth(t.getMonth()+1))ticks.push(new Date(t));
+  const step=Math.ceil(ticks.length/6);
+  return `<div class="tl">${rows}<div class="row"><span></span><div class="ax">${ticks.filter((t,i)=>i%step===0).map((t,i)=>`<span style="left:${(t-a)/span*100}%">${MON[t.getMonth()]}${i===0||t.getMonth()===0?" "+t.getFullYear():""}</span>`).join('')}</div></div></div>`;
+}
+function side(){
+  const eq=S.docs.filter(d=>d.area==='EQ'),pv=S.docs.filter(d=>d.area==='PV');
+  return `<div class="side"><div class="panel"><h2>Status by area</h2>${stack('Equipment qualification',eq)}${stack('Process validation',pv)}</div>
+  <div class="panel"><h2>Process validation timeline</h2><p class="note">${esc(META.pvNote)}</p>${timeline()}</div></div>`;
+}
+
+/* ---------- work area ---------- */
+const TABS=[['eq','Equipment qualification'],['pv','Process validation'],['review','Periodic review'],['log','Change log']];
+function work(){
+  return `<section class="band work" id="work"><div class="wrap"><h2>Tracker</h2>
+  <div class="tabs" role="tablist">${TABS.map(([k,l])=>`<button role="tab" id="tab-${k}" aria-selected="${U.tab===k}" data-act="tab" data-id="${k}">${l}</button>`).join('')}</div>
+  <div id="pane"></div></div></section>`;
+}
+function filtersBar(area){
+  const ds=S.docs.filter(d=>d.area===area);
+  const types=[...new Set(ds.map(d=>d.type))].filter(Boolean).sort();
+  const pars=area==='EQ'?S.equipment:S.groups;
+  const opt=(v,l,sel)=>`<option value="${esc(v)}"${sel===v?' selected':''}>${esc(l)}</option>`;
+  return `<div class="bar2">
+   <input id="q" type="search" placeholder="Search document number, title or SOP" value="${esc(U.q)}" aria-label="Search">
+   <select id="f-st" aria-label="Status">${opt('','All statuses',U.st)}${STATUSES.map(s=>opt(s,s,U.st)).join('')}${opt('late','Overdue',U.st)}</select>
+   <select id="f-ty" aria-label="Document type">${opt('','All types',U.ty)}${types.map(t=>opt(t,t,U.ty)).join('')}</select>
+   <select id="f-par" aria-label="${area==='EQ'?'Equipment':'Work package'}">${opt('',area==='EQ'?'All equipment':'All work packages',U.par)}${pars.map(p=>opt(p.id,p.name,U.par)).join('')}</select>
+  </div><div class="bar2">
+   <button class="b p" data-act="newdoc" data-id="">Add document</button>
+   <button class="b" data-act="newpar" data-id="${area}">${area==='EQ'?'Add equipment':'Add work package'}</button>
+   <span class="sp"></span>
+   <button class="b" data-act="undo"${hasUndo()?'':' disabled'}>Undo last change</button>
+   <button class="b" data-act="export">Export CSV</button>
+  </div><div id="tbl"></div>`;
+}
+function match(d){
+  if(U.st){if(U.st==='late'){if(!late(d))return false}else if(d.status!==U.st)return false}
+  if(U.ty&&d.type!==U.ty)return false;
+  if(U.par&&d.parent!==U.par)return false;
+  if(U.q){const q=U.q.toLowerCase();if(![d.docNo,d.title,d.sops,d.type,d.owner,d.notes,d.desc,pname(d)].join(' ').toLowerCase().includes(q))return false}
+  return true;
+}
+function docTable(area){
+  const pars=area==='EQ'?S.equipment:S.groups;let shown=0;
+  const body=pars.map(p=>{
+    const all=docsOf(p.id),m=all.filter(match);
+    if(!m.length&&(U.q||U.st||U.ty||(U.par&&U.par!==p.id)))return '';
+    shown+=m.length;
+    const dn=all.filter(d=>d.status==='Complete').length;
+    return `<tr class="gh"><td colspan="8" data-l=""><div class="gl"><strong>${esc(p.name)}</strong><em>${dn} of ${all.length} complete</em><span class="sp"></span><button class="sm" data-act="newdoc" data-id="${esc(p.id)}">Add document</button><button class="sm" data-act="editpar" data-id="${esc(p.id)}">Rename or delete</button></div></td></tr>`+
+    m.map(d=>`<tr><td class="dn">${esc(d.docNo)}</td><td>${esc(d.type)}</td><td>${esc(d.title)}${d.desc&&d.desc!==d.title?`<span class="sub2">${esc(d.desc)}</span>`:''}${d.sops?`<span class="sub2">Related: ${esc(d.sops)}</span>`:''}</td>
+      <td><select class="st k-${SK[d.status]||'ns'}" id="st-${esc(d.id)}" data-doc="${esc(d.id)}" aria-label="Status of ${esc(d.docNo)}">${STATUSES.map(s=>`<option${s===d.status?' selected':''}>${s}</option>`).join('')}</select></td>
+      <td>${esc(fd(d.date))||'—'}</td><td>${d.due?`<span class="${late(d)?'late':''}">${esc(fd(d.due))}${late(d)?' · overdue':''}</span>`:'—'}</td><td>${esc(d.owner)||'—'}</td>
+      <td><button class="sm" data-act="editdoc" data-id="${esc(d.id)}">Edit</button></td></tr>`).join('');
+  }).join('');
+  if(!shown&&(U.q||U.st||U.ty||U.par))return `<div class="empty">No documents match these filters. <button class="b" data-act="clear">Clear filters</button></div>`;
+  return `<div class="scroll"><table class="stack"><thead><tr><th>Document</th><th>Type</th><th>Title</th><th>Status</th><th>Completed</th><th>Due</th><th>Owner</th><th>Edit</th></tr></thead><tbody>${body}</tbody></table></div>`;
+}
+function reviewPane(){
+  const opt=(v,l,sel)=>`<option value="${esc(v)}"${String(sel)===String(v)?' selected':''}>${esc(l)}</option>`;
+  const lab={late:'Overdue',soon:'Due within 90 days',ok:'Scheduled',unset:'Not scheduled'};
+  const rows=S.equipment.map(e=>{const r=rev(e);return `<tr><td><b>${esc(e.name)}</b></td>
+   <td><select id="rk-${esc(e.id)}" data-eq="${esc(e.id)}" data-f="risk" aria-label="Risk category">${opt('','Not set',e.risk)}${['High','Medium','Low'].map(x=>opt(x,x,e.risk)).join('')}</select></td>
+   <td><select id="iv-${esc(e.id)}" data-eq="${esc(e.id)}" data-f="interval" aria-label="Review interval">${opt('','Not set',e.interval)}${[6,12,24,36].map(x=>opt(x,x+' months',e.interval)).join('')}</select></td>
+   <td><input type="date" id="lr-${esc(e.id)}" data-eq="${esc(e.id)}" data-f="lastReview" value="${esc(e.lastReview)}" aria-label="Last qualification or review date">${r.fromDocs?`<span class="sub2">Using latest document date, ${esc(fd(r.base))}</span>`:''}</td>
+   <td>${r.next?esc(fd(r.next)):'—'}</td><td><span class="chip ${r.f}">${lab[r.f]}</span></td></tr>`}).join('');
+  return `<p class="note">The workbook's risk category column and review dates were blank. Set each item's risk, review interval and last qualification or review date, and the next due date is worked out here. Suggested intervals: high risk 12 months, medium 24, low 36.</p>
+  <div class="bar2"><span class="sp"></span><button class="b"${hasUndo()?'':' disabled'} data-act="undo">Undo last change</button><button class="b" data-act="export">Export CSV</button></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Equipment</th><th>Risk</th><th>Interval</th><th>Last review</th><th>Next due</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+function logPane(){
+  const L=[...S.log].reverse();
+  return L.length?`<ul class="log">${L.map(x=>`<li><time>${esc(fstamp(x.t))}</time><span>${esc(x.m)}</span></li>`).join('')}</ul>`:'<p class="empty">No changes yet. Each edit made here is listed with its time.</p>';
+}
+function renderPane(){
+  const p=$('#pane');if(!p)return;
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.id===U.tab));
+  if(U.tab==='eq'||U.tab==='pv'){p.innerHTML=filtersBar(U.tab==='eq'?'EQ':'PV');renderTable()}
+  else p.innerHTML=U.tab==='review'?reviewPane():logPane();
+}
+function renderTable(){const t=$('#tbl');if(t)t.innerHTML=docTable(U.tab==='eq'?'EQ':'PV')}
+function render(){
+  $('#app').innerHTML=top()+`<main class="band"><div class="wrap grid2">${matrix()}${side()}</div></main>`+work()+
+  `<footer class="band"><div class="wrap">${esc(META.source)}</div></footer><dialog id="dlg"></dialog>`;
+  renderPane();
+}
+
+/* ---------- saving ---------- */
+let timer=null,RO=false;
+const setSave=(t,w)=>{const s=$('#save');if(s){s.textContent=t;s.classList.toggle('warn',!!w)}};
+function hasUndo(){try{return !!sessionStorage.getItem('vt-undo')}catch(e){return false}}
+function change(msg,fn){
+  if(RO){setSave('View only: you cannot save changes to this page',1);return}
+  const prev=JSON.stringify(S);fn();
+  try{sessionStorage.setItem('vt-undo',JSON.stringify({s:prev,m:msg}))}catch(e){}
+  S.updated=stamp();S.log.push({t:S.updated,m:msg});if(S.log.length>400)S.log.splice(0,S.log.length-400);
+  render();queue();
+}
+function queue(){clearTimeout(timer);setSave('Saving…');timer=setTimeout(save,900)}
+function build(){
+  return '<!DOCTYPE html>\n<html lang="en"><head>'+HEAD+'<style id="css">'+$('#css').textContent+'</style></head><body><div id="app"></div><script id="data" type="application/json">'+JSON.stringify(S).replace(/</g,'\\u003c')+'<\/script><script id="code">'+$('#code').textContent+'<\/script></body></html>';
+}
+async function save(){
+  try{sessionStorage.setItem('vt-scroll',String(scrollY))}catch(e){}
+  const a=await art;
+  if(!a){try{localStorage.setItem('vt-state',JSON.stringify(S));localOnly=true;setSave('Saved in this browser only')}catch(e){setSave('Could not save changes',1)}return}
+  try{await a.publish(build());setSave('Saved '+fstamp(S.updated))}
+  catch(e){const c=String((e&&(e.code||e.message))||e);
+    if(/conflict/i.test(c))setSave('Someone else saved at the same moment; loading their version',1);
+    else if(/not_granted|not_writer/i.test(c)){RO=true;setSave('View only: you cannot save changes to this page',1)}
+    else setSave('Save failed: '+c,1)}
+}
+function undo(){
+  let u;try{u=JSON.parse(sessionStorage.getItem('vt-undo')||'null')}catch(e){}
+  if(!u)return;const log=S.log;S=JSON.parse(u.s);S.log=log;
+  try{sessionStorage.removeItem('vt-undo')}catch(e){}
+  S.updated=stamp();S.log.push({t:S.updated,m:'Undid: '+u.m});render();queue();
+}
+
+/* ---------- dialogs ---------- */
+const dlg=()=>$('#dlg');
+function openDoc(id,parent){
+  const d=id?S.docs.find(x=>x.id===id):{id:'',area:U.tab==='pv'?'PV':'EQ',parent:parent||U.par||'',docNo:'',type:'',title:'',desc:'',sops:'',status:'Not started',date:'',due:'',owner:'',notes:''};
+  if(!d)return;
+  const types=[...new Set(S.docs.map(x=>x.type))].filter(Boolean).sort();
+  const opt=(p,a)=>`<option value="${a}:${esc(p.id)}"${d.parent===p.id?' selected':''}>${esc(p.name)}</option>`;
+  const f=(k,l,t='text',w)=>`<label${w?' class="w"':''}>${l}<input id="fd-${k}" type="${t}" value="${esc(d[k])}"${t==='text'&&k==='type'?' list="types"':''}></label>`;
+  dlg().innerHTML=`<form method="dialog" id="docform"><h2>${id?'Edit document':'Add document'}</h2><div class="fg">
+   <label class="w">Equipment or work package<select id="fd-parent" required><optgroup label="Equipment qualification">${S.equipment.map(p=>opt(p,'EQ')).join('')}</optgroup><optgroup label="Process validation">${S.groups.map(p=>opt(p,'PV')).join('')}</optgroup></select></label>
+   ${f('docNo','Document number')}${f('type','Document type')}<datalist id="types">${types.map(t=>`<option value="${esc(t)}">`).join('')}</datalist>
+   ${f('title','Title','text',1)}${f('desc','Description (optional)','text',1)}${f('sops','Related SOPs / WIs','text',1)}
+   <label>Status<select id="fd-status">${STATUSES.map(s=>`<option${s===d.status?' selected':''}>${s}</option>`).join('')}</select></label>
+   ${f('owner','Owner')}${f('date','Approved / completed','date')}${f('due','Due date','date')}
+   <label class="w">Notes<textarea id="fd-notes">${esc(d.notes)}</textarea></label></div>
+   <div class="acts">${id?'<button type="button" class="b d" id="del">Delete</button>':''}<span class="sp"></span><button type="button" class="b" data-act="close">Cancel</button><button class="b p" type="submit">Save</button></div></form>`;
+  if(!id&&!d.parent){const s=$('#fd-parent');const first=s.querySelector(`option[value^="${d.area}:"]`);if(first)first.selected=true}
+  dlg().showModal();
+  $('#docform').addEventListener('submit',ev=>{ev.preventDefault();
+    const [area,parent]=$('#fd-parent').value.split(/:(.*)/s);
+    const v={area,parent};for(const k of['docNo','type','title','desc','sops','status','owner','date','due','notes'])v[k]=$('#fd-'+k).value.trim();
+    if(!v.docNo&&!v.title){$('#fd-docNo').focus();return}
+    if(v.status==='Complete'&&!v.date)v.date=TODAY;
+    dlg().close();
+    if(id)change(`${v.docNo||v.title}: edited`,()=>Object.assign(d,v));
+    else change(`${v.docNo||v.title}: added to ${area==='EQ'?eqById(parent).name:gById(parent).name}`,()=>S.docs.push(Object.assign({id:uid('d')},v)));
+  });
+  const del=$('#del');if(del)del.addEventListener('click',()=>{if(del.dataset.arm){dlg().close();change(`${d.docNo||d.title}: deleted`,()=>{S.docs=S.docs.filter(x=>x.id!==id)})}else{del.dataset.arm=1;del.textContent='Click again to delete'}});
+}
+function openPar(id,area){
+  const isEQ=id?!!eqById(id):area==='EQ';const p=id?(isEQ?eqById(id):gById(id)):{name:''};
+  const n=id?docsOf(id).length:0;
+  dlg().innerHTML=`<form method="dialog" id="parform"><h2>${id?'Rename or delete':'Add'} ${isEQ?'equipment':'work package'}</h2><div class="fg">
+   <label class="w">Name<input id="fp-name" type="text" required value="${esc(p.name)}"></label></div>
+   <div class="acts">${id?`<button type="button" class="b d" id="del">Delete${n?` with its ${n} documents`:''}</button>`:''}<span class="sp"></span><button type="button" class="b" data-act="close">Cancel</button><button class="b p" type="submit">Save</button></div></form>`;
+  dlg().showModal();
+  $('#parform').addEventListener('submit',ev=>{ev.preventDefault();const nm=$('#fp-name').value.trim();if(!nm)return;dlg().close();
+    if(id)change(`${p.name}: renamed to ${nm}`,()=>{p.name=nm});
+    else change(`${nm}: ${isEQ?'equipment':'work package'} added`,()=>{(isEQ?S.equipment:S.groups).push(isEQ?{id:uid('e'),name:nm,risk:'',interval:'',lastReview:''}:{id:uid('g'),name:nm})});
+  });
+  const del=$('#del');if(del)del.addEventListener('click',()=>{if(del.dataset.arm){dlg().close();change(`${p.name}: deleted${n?` with ${n} documents`:''}`,()=>{if(isEQ)S.equipment=S.equipment.filter(x=>x.id!==id);else S.groups=S.groups.filter(x=>x.id!==id);S.docs=S.docs.filter(x=>x.parent!==id);if(U.par===id)U.par=''})}else{del.dataset.arm=1;del.textContent='Click again to delete'}});
+}
+const csv=rows=>'\ufeff'+rows.map(r=>r.map(v=>{v=String(v??'');return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')).join('\r\n');
+const docsCsv=()=>csv([['Area','Equipment / work package','Document #','Type','Title','Description','Related SOPs/WIs','Status','Approved / completed','Due','Overdue','Owner','Notes'],...S.docs.map(d=>[d.area==='EQ'?'Equipment qualification':'Process validation',pname(d),d.docNo,d.type,d.title,d.desc||'',d.sops,d.status,d.date,d.due,late(d)?'Yes':'',d.owner,d.notes])]);
+const revCsv=()=>csv([['Equipment','Risk category','Review interval (months)','Last review / qualification','Next review due','Status'],...S.equipment.map(e=>{const r=rev(e);return[e.name,e.risk,e.interval,r.base,r.next,{late:'Overdue',soon:'Due within 90 days',ok:'Scheduled',unset:'Not scheduled'}[r.f]]})]);
+function openExport(){
+  dlg().innerHTML=`<form method="dialog"><h2>Export to Excel</h2><p class="note">CSV files open directly in Excel.</p><div class="acts" style="justify-content:flex-start;margin:16px 0">
+   <button type="button" class="b p" data-act="dl" data-id="docs">Documents CSV</button><button type="button" class="b" data-act="dl" data-id="rev">Periodic review CSV</button><button type="button" class="b" data-act="copy">Copy documents CSV</button></div>
+   <h3>Backup</h3><p class="note">Save all tracker data to a file, or load a backup${SITE?' (for example, to move your edits to another computer)':''}.</p>
+   <div class="acts" style="justify-content:flex-start;margin:12px 0"><button type="button" class="b" data-act="dl" data-id="json">Download backup (JSON)</button><label class="b" style="display:inline-flex;align-items:center;cursor:pointer">Import backup<input type="file" id="imp" accept=".json,application/json" hidden></label></div>
+   <p class="note" id="exmsg" role="status"></p><div class="acts"><button type="button" class="b" data-act="close">Close</button></div></form>`;
+  dlg().showModal();
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',async ev=>{
+  const b=ev.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id;
+  if(a==='tab'){U.tab=id;keepUI();history.replaceState(null,'','#'+id);renderPane()}
+  else if(a==='focus'){U.tab='eq';U.par=id;U.q='';U.st='';U.ty='';keepUI();history.replaceState(null,'','#eq');renderPane();$('#work').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+  else if(a==='clear'){U.q=U.st=U.ty=U.par='';keepUI();renderPane()}
+  else if(a==='newdoc')openDoc('',id);
+  else if(a==='editdoc')openDoc(id);
+  else if(a==='newpar')openPar('',id);
+  else if(a==='editpar')openPar(id);
+  else if(a==='close')dlg().close();
+  else if(a==='undo')undo();
+  else if(a==='export')openExport();
+  else if(a==='reset'){try{localStorage.removeItem('vt-state');sessionStorage.removeItem('vt-undo')}catch(e){}location.reload()}
+  else if(a==='dl'){const m=$('#exmsg');const name=(id==='docs'?'validation-documents-':id==='rev'?'periodic-review-':'validation-tracker-backup-')+TODAY+(id==='json'?'.json':'.csv');
+    const data=id==='docs'?docsCsv():id==='rev'?revCsv():JSON.stringify(S,null,1);
+    if(SITE){const u=URL.createObjectURL(new Blob([data],{type:id==='json'?'application/json':'text/csv'}));const l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);m.textContent='Downloaded '+name;return}
+    const d=await dls;
+    if(!d){m.textContent='Download is not available in this view. Use Copy documents CSV instead.';return}
+    try{await d.save({filename:name,data});m.textContent='Saved '+name}catch(e){m.textContent=e&&e.code==='declined'?'Download cancelled.':'Could not download: '+((e&&e.message)||e)}}
+  else if(a==='copy'){const m=$('#exmsg');try{await navigator.clipboard.writeText(docsCsv().slice(1));m.textContent='Copied. Paste into a blank Excel sheet.'}catch(e){m.textContent='Copy was blocked by the browser.'}}
+});
+document.addEventListener('change',ev=>{
+  const t=ev.target;
+  if(t.dataset.doc){const d=S.docs.find(x=>x.id===t.dataset.doc);if(!d)return;const old=d.status,v=t.value;
+    change(`${d.docNo||d.title}: status ${old} → ${v}`,()=>{d.status=v;if(v==='Complete'&&!d.date)d.date=TODAY});return}
+  if(t.dataset.eq){const e=eqById(t.dataset.eq);if(!e)return;const f=t.dataset.f,v=t.value;const L={risk:'risk category',interval:'review interval',lastReview:'last review date'};
+    change(`${e.name}: ${L[f]} set to ${v?(f==='lastReview'?fd(v):f==='interval'?v+' months':v):'not set'}`,()=>{e[f]=v});return}
+  if(t.id==='imp'&&t.files[0]){const m=$('#exmsg');t.files[0].text().then(txt=>{let n;try{n=JSON.parse(txt)}catch(e){}
+      if(!n||!Array.isArray(n.docs)||!Array.isArray(n.equipment)||!Array.isArray(n.groups)){m.textContent='That file is not a tracker backup.';return}
+      dlg().close();change(`Imported backup ${t.files[0].name} (${n.docs.length} documents)`,()=>{const log=S.log;S=n;S.log=Array.isArray(n.log)?n.log:log})});return}
+  if(t.id==='f-st'||t.id==='f-ty'||t.id==='f-par'){U[t.id.slice(2)]=t.value;keepUI();renderTable()}
+});
+document.addEventListener('input',ev=>{if(ev.target.id==='q'){U.q=ev.target.value;keepUI();renderTable()}});
+addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(TABS.some(t=>t[0]===k)){U.tab=k;keepUI();renderPane()}});
+const stackLabels=new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const tb=c.closest('table');c.dataset.l=(tb&&tb.rows[0].cells[i]&&tb.rows[0].cells[i].textContent)||''}});
+stackLabels.observe(document.body,{childList:true,subtree:true});
+
+render();
+try{const y=sessionStorage.getItem('vt-scroll');if(y){sessionStorage.removeItem('vt-scroll');requestAnimationFrame(()=>scrollTo(0,+y))}}catch(e){}
+}
+</script></body></html>
