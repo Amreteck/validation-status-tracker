@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Validation status tracker</title><meta name="claude:search" content="An editable project status tracker for equipment qualification, process validation and equipment periodic review documents. People update each document's status, dates and owner, add equipment or documents, and set periodic review schedules. It looks like a lab dashboard with a deep blue header of key figures, a qualification lifecycle matrix, a process validation timeline and filterable tables. Also known as a validation master tracker, IQ OQ PQ status board or CQV dashboard."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet"><script src="config.js"></script><style id="css">:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f26);--panel:light-dark(#f3f5fa,#0e1a3d);--line:light-dark(#d9deea,#22305a);--ink:light-dark(#0b1f4b,#e8ecf7);--mute:light-dark(#56607a,#9aa6c6);--band:#0b1f4b;--acc:#e0115f;--accs:light-dark(#e0115f,#ff4d8d);
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Validation status tracker</title><meta name="claude:search" content="An editable project status tracker for equipment qualification, process validation and equipment periodic review documents. People update each document's status, dates and owner, add equipment or documents, and set periodic review schedules. It looks like a lab dashboard with a deep blue header of key figures, a qualification lifecycle matrix, a process validation timeline and filterable tables. Also known as a validation master tracker, IQ OQ PQ status board or CQV dashboard."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet"><style id="css">:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f26);--panel:light-dark(#f3f5fa,#0e1a3d);--line:light-dark(#d9deea,#22305a);--ink:light-dark(#0b1f4b,#e8ecf7);--mute:light-dark(#56607a,#9aa6c6);--band:#0b1f4b;--acc:#e0115f;--accs:light-dark(#e0115f,#ff4d8d);
 --ok:light-dark(#2457c5,#6f9bff);--ir:light-dark(#7b4fd0,#b39bff);--ip:light-dark(#d98b00,#ffc24d);--ns:light-dark(#a7afc2,#4a5677);--oh:light-dark(#5b6478,#8a93a8);--late:var(--accs)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -103,21 +103,9 @@ dialog form{padding:22px}
 footer{color:var(--mute);font-size:14px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack tr.gh{padding:0}.stack tr:not(.gh){border-bottom:1px solid var(--line)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-.who{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:12px;color:#cfd8f0;font-size:14px}
-.who b{color:#fff}
-button.sm.inv{color:#fff;border-color:#b9c6e8}
-.auth{max-width:560px}
-.auth h2{margin-bottom:8px}
-button.lk{background:none;border:0;color:var(--ink);text-decoration:underline;font:15px "Red Hat Text",sans-serif;cursor:pointer;min-height:44px;padding:0}
-.lks{display:flex;flex-wrap:wrap;gap:0 16px}
-.note.bad{color:var(--accs)}
-.users h3{margin:6px 0 8px}
-.users table{margin-top:6px}
-a{color:var(--ink)}
-body.ro [data-act=newdoc],body.ro [data-act=editdoc],body.ro [data-act=newpar],body.ro [data-act=editpar],body.ro [data-act=undo],body.ro label:has(#imp){display:none}
-</style></head><body><div id="app"></div><script id="data" type="application/json">{"v":1,"asOf":"2021-12-01","updated":"","meta":{"kick":"Example site · Qualification and validation life cycle","sop":"SOP-0100","sopName":"Qualification and Validation Procedure","plan":"VMP-001","planName":"Site Validation Master Plan","asOfLabel":"Sample data as of","pvNote":"Approval dates for each work package, Product X oral tablets.","source":"All equipment, documents, names and dates on this page are made-up sample data."},"equipment":[{"id":"e1","name":"HPLC system (LC-101)","risk":"High","interval":"12","lastReview":"2021-12-21"},{"id":"e2","name":"Steam autoclave (AC-02)","risk":"High","interval":"12","lastReview":""},{"id":"e3","name":"Stability chamber (SC-05)","risk":"Medium","interval":"24","lastReview":"2021-12-09"},{"id":"e4","name":"Purified water system","risk":"High","interval":"12","lastReview":""},{"id":"e5","name":"Tablet press (TP-03)","risk":"High","interval":"12","lastReview":""},{"id":"e6","name":"Fluid bed dryer (FBD-01)","risk":"Medium","interval":"24","lastReview":"2021-12-10"},{"id":"e7","name":"Blister packaging line","risk":"Medium","interval":"24","lastReview":""},{"id":"e8","name":"Analytical balance (BAL-07)","risk":"Low","interval":"36","lastReview":"2021-12-03"},{"id":"e9","name":"Environmental monitoring system","risk":"High","interval":"12","lastReview":"2021-12-13"},{"id":"e10","name":"Label printer (LP-04)","risk":"Low","interval":"36","lastReview":""}],"groups":[{"id":"g1","name":"Process validation plan"},{"id":"g2","name":"Cleaning validation"},{"id":"g3","name":"Granulation and drying PPQ"},{"id":"g4","name":"Compression and coating PPQ"},{"id":"g5","name":"Packaging PPQ"},{"id":"g6","name":"Process validation report"}],"docs":[{"id":"d1","area":"EQ","parent":"e1","docNo":"VAL-HPLC-QPRA-001","type":"QPRA","title":"HPLC system Qualification Plan and Risk Assessment","sops":"SOP-0100","status":"Complete","date":"2021-12-10","due":"","owner":"A. Rivera","notes":""},{"id":"d2","area":"EQ","parent":"e1","docNo":"VAL-HPLC-URS-002","type":"URS","title":"HPLC system User Requirements Specification","sops":"SOP-0100","status":"Complete","date":"2021-12-24","due":"","owner":"A. Rivera","notes":""},{"id":"d3","area":"EQ","parent":"e1","docNo":"VAL-HPLC-IQOQ-003","type":"IQ/OQ","title":"HPLC system Installation and Operational Qualification Protocol","sops":"SOP-0100, WI-0210","status":"Complete","date":"2021-12-12","due":"","owner":"A. Rivera","notes":""},{"id":"d4","area":"EQ","parent":"e1","docNo":"VAL-HPLC-PQ-004","type":"PQ","title":"HPLC system Performance Qualification Protocol","sops":"SOP-0100, WI-0210","status":"Complete","date":"2021-12-30","due":"","owner":"A. Rivera","notes":""},{"id":"d5","area":"EQ","parent":"e1","docNo":"VAL-HPLC-QSR-005","type":"QSR","title":"HPLC system Qualification Summary Report","sops":"SOP-0100","status":"Complete","date":"2021-12-21","due":"","owner":"A. Rivera","notes":""},{"id":"d6","area":"EQ","parent":"e2","docNo":"VAL-AUTO-QPRA-001","type":"QPRA","title":"Steam autoclave Qualification Plan and Risk Assessment","sops":"SOP-0100","status":"Complete","date":"2021-12-02","due":"","owner":"J. Patel","notes":""},{"id":"d7","area":"EQ","parent":"e2","docNo":"VAL-AUTO-URS-002","type":"URS","title":"Steam autoclave User Requirements Specification","sops":"SOP-0100","status":"Complete","date":"2021-12-15","due":"","owner":"J. Patel","notes":""},{"id":"d8","area":"EQ","parent":"e2","docNo":"VAL-AUTO-IQ-003","type":"IQ","title":"Steam autoclave Installation Qualification Protocol","sops":"SOP-0100, WI-0211","status":"Complete","date":"2021-12-03","due":"","owner":"J. Patel","notes":""},{"id":"d9","area":"EQ","parent":"e2","docNo":"VAL-AUTO-OQ-004","type":"OQ","title":"Steam autoclave Operational Qualification Protocol","sops":"SOP-0100, WI-0211","status":"Complete","date":"2021-12-08","due":"","owner":"J. Patel","notes":""},{"id":"d10","area":"EQ","parent":"e2","docNo":"VAL-AUTO-PQ-005","type":"PQ","title":"Steam autoclave Performance Qualification Protocol","sops":"SOP-0100, WI-0211","status":"In review","date":"","due":"2021-12-19","owner":"J. Patel","notes":""},{"id":"d11","area":"EQ","parent":"e2","docNo":"VAL-AUTO-QSR-006","type":"QSR","title":"Steam autoclave Qualification Summary Report","sops":"SOP-0100","status":"Not started","date":"","due":"2021-12-30","owner":"J. Patel","notes":""},{"id":"d12","area":"EQ","parent":"e3","docNo":"VAL-STAB-QPRA-001","type":"QPRA","title":"Stability chamber Qualification Plan and Risk Assessment","sops":"SOP-0100","status":"Complete","date":"2021-12-06","due":"","owner":"M. Chen","notes":""},{"id":"d13","area":"EQ","parent":"e3","docNo":"VAL-STAB-IOQ-002","type":"IOQ","title":"Stability chamber Installation and Operational Qualification Protocol","sops":"SOP-0100, WI-0212","status":"Complete","date":"2021-12-20","due":"","owner":"M. Chen","notes":""},{"id":"d14","area":"EQ","parent":"e3","docNo":"VAL-STAB-PQ-003","type":"PQ","title":"Stability chamber Performance Qualification Protocol","sops":"SOP-0100, WI-0212","status":"Complete","date":"2021-12-18","due":"","owner":"M. Chen","notes":""},{"id":"d15","area":"EQ","parent":"e3","docNo":"VAL-STAB-QSR-004","type":"QSR","title":"Stability chamber Qualification Summary Report","sops":"SOP-0100","status":"Complete","date":"2021-12-09","due":"","owner":"M. Chen","notes":""},{"id":"d16","area":"EQ","parent":"e4","docNo":"VAL-PWS-QPRA-001","type":"QPRA","title":"Purified water system Qualification Plan and Risk Assessment","sops":"SOP-0100","status":"Complete","date":"2021-12-04","due":"","owner":"S. Okafor","notes":""},{"id":"d17","area":"EQ","parent":"e4","docNo":"VAL-PWS-URS-002","type":"URS","title":"Purified water system User Requirements Specification","sops":"SOP-0100","status":"Complete","date":"2021-12-20","due":"","owner":"S. Okafor","notes":""},{"id":"d18","area":"EQ","parent":"e4","docNo":"VAL-PWS-IQ-003","type":"IQ","title":"Purified water system Installation Qualification Protocol","sops":"SOP-0100, WI-0213","status":"Complete","date":"2021-12-11","due":"","owner":"S. Okafor","notes":""},{"id":"d19","area":"EQ","parent":"e4","docNo":"VAL-PWS-OQ-004","type":"OQ","title":"Purified water system Operational Qualification Protocol","sops":"SOP-0100, WI-0213","status":"In progress","date":"","due":"2021-12-27","owner":"S. Okafor","notes":""},{"id":"d20","area":"EQ","parent":"e4","docNo":"VAL-PWS-PQ-005","type":"PQ","title":"Purified water system Performance Qualification Protocol","sops":"SOP-0100, WI-0213","status":"Not started","date":"","due":"2021-12-31","owner":"S. Okafor","notes":""},{"id":"d21","area":"EQ","parent":"e4","docNo":"VAL-PWS-QSR-006","type":"QSR","title":"Purified water system Qualification Summary Report","sops":"SOP-0100","status":"Not started","date":"","due":"2021-12-30","owner":"S. Okafor","notes":""},{"id":"d22","area":"EQ","parent":"e5","docNo":"VAL-TABP-QPRA-001","type":"QPRA","title":"Tablet press Qualification Plan and Risk Assessment","sops":"SOP-0100","status":"Complete","date":"2021-12-15","due":"","owner":"A. Rivera","notes":""},{"id":"d23","area":"EQ","parent":"e5","docNo":"VAL-TABP-URS-002","type":"URS","title":"Tablet press User Requirements Specification","sops":"SOP-0100","status":"Complete","date":"2021-12-01","due":"","owner":"A. Rivera","notes":""},{"id":"d24","area":"EQ","parent":"e5","docNo":"VAL-TABP-IQOQ-003","type":"IQ/OQ","title":"Tablet press Installation and Operational Qualification Protocol","sops":"SOP-0100, WI-0214","status":"In progress","date":"","due":"2021-12-15","owner":"A. Rivera","notes":""},{"id":"d25","area":"EQ","parent":"e5","docNo":"VAL-TABP-QSR-004","type":"QSR","title":"Tablet press Qualification Summary Report","sops":"SOP-0100","status":"Not started","date":"","due":"2021-12-26","owner":"A. Rivera","notes":""},{"id":"d26","area":"EQ","parent":"e6","docNo":"VAL-FBD-QPRA-001","type":"QPRA","title":"Fluid bed dryer Qualification Plan and Risk Assessment","sops":"SOP-0100","status":"Complete","date":"2021-12-04","due":"","owner":"J. Patel","notes":""},{"id":"d27","area":"EQ","parent":"e6","docNo":"VAL-FBD-IOQ-002","type":"IOQ","title":"Fluid bed dryer Installation and Operational Qualification Protocol","sops":"SOP-0100, WI-0215","status":"Complete","date":"2021-12-22","due":"","owner":"J. Patel","notes":""},{"id":"d28","area":"EQ","parent":"e6","docNo":"VAL-FBD-QSR-003","type":"QSR","title":"Fluid bed dryer Qualification Summary Report","sops":"SOP-0100","status":"Complete","date":"2021-12-10","due":"","owner":"J. Patel","notes":""},{"id":"d29","area":"EQ","parent":"e7","docNo":"VAL-BLIS-QPRA-001","type":"QPRA","title":"Blister packaging line Qualification Plan and Risk Assessment","sops":"SOP-0100","status":"Complete","date":"2021-12-01","due":"","owner":"M. Chen","notes":""},{"id":"d30","area":"EQ","parent":"e7","docNo":"VAL-BLIS-URS-002","type":"URS","title":"Blister packaging line User Requirements Specification","sops":"SOP-0100","status":"In review","date":"","due":"2021-12-12","owner":"M. Chen","notes":""},{"id":"d31","area":"EQ","parent":"e7","docNo":"VAL-BLIS-COM-003","type":"COM","title":"Blister packaging line Commissioning Protocol","sops":"SOP-0100, WI-0216","status":"Not started","date":"","due":"2021-12-12","owner":"M. Chen","notes":""},{"id":"d32","area":"EQ","parent":"e8","docNo":"VAL-BAL-QPRA-001","type":"QPRA","title":"Analytical balance Qualification Plan and Risk Assessment","sops":"SOP-0100","status":"Complete","date":"2021-12-02","due":"","owner":"S. Okafor","notes":""},{"id":"d33","area":"EQ","parent":"e8","docNo":"VAL-BAL-IOQ-002","type":"IOQ","title":"Analytical balance Installation and Operational Qualification Protocol","sops":"SOP-0100, WI-0217","status":"Complete","date":"2021-12-20","due":"","owner":"S. Okafor","notes":""},{"id":"d34","area":"EQ","parent":"e8","docNo":"VAL-BAL-QSR-003","type":"QSR","title":"Analytical balance Qualification Summary Report","sops":"SOP-0100","status":"Complete","date":"2021-12-03","due":"","owner":"S. Okafor","notes":""},{"id":"d35","area":"EQ","parent":"e9","docNo":"VAL-EMS-QPRA-001","type":"QPRA","title":"Environmental monitoring system Qualification Plan and Risk Assessment","sops":"SOP-0100","status":"Complete","date":"2021-12-03","due":"","owner":"A. Rivera","notes":""},{"id":"d36","area":"EQ","parent":"e9","docNo":"VAL-EMS-IQOQPQ-002","type":"IQ/OQ/PQ","title":"Environmental monitoring system Installation, Operational and Performance Qualification Protocol","sops":"SOP-0100, WI-0218","status":"Complete","date":"2021-12-28","due":"","owner":"A. Rivera","notes":""},{"id":"d37","area":"EQ","parent":"e9","docNo":"VAL-EMS-QSR-003","type":"QSR","title":"Environmental monitoring system Qualification Summary Report","sops":"SOP-0100","status":"Complete","date":"2021-12-13","due":"","owner":"A. Rivera","notes":""},{"id":"d38","area":"EQ","parent":"e10","docNo":"VAL-LBLP-QPRA-001","type":"QPRA","title":"Label printer Qualification Plan and Risk Assessment","sops":"SOP-0100","status":"Complete","date":"2021-12-09","due":"","owner":"J. Patel","notes":""},{"id":"d39","area":"EQ","parent":"e10","docNo":"VAL-LBLP-IOQ-002","type":"IOQ","title":"Label printer Installation and Operational Qualification Protocol","sops":"SOP-0100, WI-0219","status":"On hold","date":"","due":"","owner":"J. Patel","notes":"Waiting for vendor firmware update"},{"id":"d40","area":"EQ","parent":"e10","docNo":"VAL-LBLP-QSR-003","type":"QSR","title":"Label printer Qualification Summary Report","sops":"SOP-0100","status":"Not started","date":"","due":"","owner":"J. Patel","notes":""},{"id":"d41","area":"PV","parent":"g1","docNo":"VAL-PV-PVP-001","type":"PVP","title":"Process Validation Plan for Product X oral tablets","desc":"","sops":"SOP-0100, SOP-0115","status":"Complete","date":"2021-12-20","due":"","owner":"J. Patel","notes":""},{"id":"d42","area":"PV","parent":"g2","docNo":"VAL-CV-PRT-001","type":"Protocol","title":"Cleaning Validation Protocol, shared granulation equipment","desc":"","sops":"SOP-0100, SOP-0115","status":"Complete","date":"2021-12-18","due":"","owner":"A. Rivera","notes":""},{"id":"d43","area":"PV","parent":"g2","docNo":"VAL-CV-RUN-001","type":"Execution","title":"Cleaning validation runs 1–3","desc":"","sops":"SOP-0100, SOP-0115","status":"Complete","date":"2021-12-14","due":"","owner":"A. Rivera","notes":""},{"id":"d44","area":"PV","parent":"g2","docNo":"VAL-CV-QSR-002","type":"QSR","title":"Cleaning Validation Summary Report","desc":"","sops":"SOP-0100, SOP-0115","status":"Complete","date":"2021-12-05","due":"","owner":"A. Rivera","notes":""},{"id":"d45","area":"PV","parent":"g3","docNo":"VAL-PPQ-PRT-001","type":"PPQ","title":"Granulation and Drying PPQ Protocol","desc":"","sops":"SOP-0100, SOP-0115","status":"Complete","date":"2021-12-24","due":"","owner":"J. Patel","notes":""},{"id":"d46","area":"PV","parent":"g3","docNo":"VAL-PPQ-RUN-001","type":"Execution","title":"PPQ batches 1–3, granulation and drying","desc":"","sops":"SOP-0100, SOP-0115","status":"In progress","date":"","due":"2021-12-05","owner":"J. Patel","notes":""},{"id":"d47","area":"PV","parent":"g3","docNo":"VAL-PPQ-QSR-002","type":"QSR","title":"Granulation and Drying PPQ Summary Report","desc":"","sops":"SOP-0100, SOP-0115","status":"Not started","date":"","due":"2021-12-22","owner":"J. Patel","notes":""},{"id":"d48","area":"PV","parent":"g4","docNo":"VAL-PPQ-PRT-003","type":"PPQ","title":"Compression and Coating PPQ Protocol","desc":"","sops":"SOP-0100, SOP-0115","status":"In review","date":"","due":"2021-12-18","owner":"A. Rivera","notes":""},{"id":"d49","area":"PV","parent":"g4","docNo":"VAL-PPQ-RUN-003","type":"Execution","title":"PPQ batches 1–3, compression and coating","desc":"","sops":"SOP-0100, SOP-0115","status":"Not started","date":"","due":"2021-12-19","owner":"A. Rivera","notes":""},{"id":"d50","area":"PV","parent":"g5","docNo":"VAL-PPQ-PRT-005","type":"PPQ","title":"Blister Packaging PPQ Protocol","desc":"","sops":"SOP-0100, SOP-0115","status":"Not started","date":"","due":"2021-12-12","owner":"J. Patel","notes":""},{"id":"d51","area":"PV","parent":"g6","docNo":"VAL-PV-QSR-001","type":"QSR","title":"Process Validation Report for Product X oral tablets","desc":"","sops":"SOP-0100, SOP-0115","status":"Not started","date":"","due":"2021-12-30","owner":"A. Rivera","notes":""}],"log":[]}</script><script id="code">{
+</style></head><body><div id="app"></div><script id="data" type="application/json">{"v":1,"asOf":"2021-12-01","updated":"","meta":{"kick":"Example site · Qualification and validation life cycle","sop":"SOP-0100","sopName":"Qualification and Validation Procedure","plan":"VMP-001","planName":"Site Validation Master Plan","asOfLabel":"Sample data as of","pvNote":"Approval dates for each work package, Product X oral tablets.","source":"All equipment, documents, names and dates on this page are made-up sample data. Edits are saved in your own browser only; use Export CSV for backups and Excel."},"equipment":[{"id":"e1","name":"HPLC system (LC-101)","risk":"High","interval":"12","lastReview":"2021-12-21"},{"id":"e2","name":"Steam autoclave (AC-02)","risk":"High","interval":"12","lastReview":""},{"id":"e3","name":"Stability chamber (SC-05)","risk":"Medium","interval":"24","lastReview":"2021-12-09"},{"id":"e4","name":"Purified water system","risk":"High","interval":"12","lastReview":""},{"id":"e5","name":"Tablet press (TP-03)","risk":"High","interval":"12","lastReview":""},{"id":"e6","name":"Fluid bed dryer (FBD-01)","risk":"Medium","interval":"24","lastReview":"2021-12-10"},{"id":"e7","name":"Blister packaging line","risk":"Medium","interval":"24","lastReview":""},{"id":"e8","name":"Analytical balance (BAL-07)","risk":"Low","interval":"36","lastReview":"2021-12-03"},{"id":"e9","name":"Environmental monitoring system","risk":"High","interval":"12","lastReview":"2021-12-13"},{"id":"e10","name":"Label printer (LP-04)","risk":"Low","interval":"36","lastReview":""}],"groups":[{"id":"g1","name":"Process validation plan"},{"id":"g2","name":"Cleaning validation"},{"id":"g3","name":"Granulation and drying PPQ"},{"id":"g4","name":"Compression and coating PPQ"},{"id":"g5","name":"Packaging PPQ"},{"id":"g6","name":"Process validation report"}],"docs":[{"id":"d1","area":"EQ","parent":"e1","docNo":"VAL-HPLC-QPRA-001","type":"QPRA","title":"HPLC system Qualification Plan and Risk Assessment","sops":"SOP-0100","status":"Complete","date":"2021-12-10","due":"","owner":"A. Rivera","notes":""},{"id":"d2","area":"EQ","parent":"e1","docNo":"VAL-HPLC-URS-002","type":"URS","title":"HPLC system User Requirements Specification","sops":"SOP-0100","status":"Complete","date":"2021-12-24","due":"","owner":"A. Rivera","notes":""},{"id":"d3","area":"EQ","parent":"e1","docNo":"VAL-HPLC-IQOQ-003","type":"IQ/OQ","title":"HPLC system Installation and Operational Qualification Protocol","sops":"SOP-0100, WI-0210","status":"Complete","date":"2021-12-12","due":"","owner":"A. Rivera","notes":""},{"id":"d4","area":"EQ","parent":"e1","docNo":"VAL-HPLC-PQ-004","type":"PQ","title":"HPLC system Performance Qualification Protocol","sops":"SOP-0100, WI-0210","status":"Complete","date":"2021-12-30","due":"","owner":"A. Rivera","notes":""},{"id":"d5","area":"EQ","parent":"e1","docNo":"VAL-HPLC-QSR-005","type":"QSR","title":"HPLC system Qualification Summary Report","sops":"SOP-0100","status":"Complete","date":"2021-12-21","due":"","owner":"A. Rivera","notes":""},{"id":"d6","area":"EQ","parent":"e2","docNo":"VAL-AUTO-QPRA-001","type":"QPRA","title":"Steam autoclave Qualification Plan and Risk Assessment","sops":"SOP-0100","status":"Complete","date":"2021-12-02","due":"","owner":"J. Patel","notes":""},{"id":"d7","area":"EQ","parent":"e2","docNo":"VAL-AUTO-URS-002","type":"URS","title":"Steam autoclave User Requirements Specification","sops":"SOP-0100","status":"Complete","date":"2021-12-15","due":"","owner":"J. Patel","notes":""},{"id":"d8","area":"EQ","parent":"e2","docNo":"VAL-AUTO-IQ-003","type":"IQ","title":"Steam autoclave Installation Qualification Protocol","sops":"SOP-0100, WI-0211","status":"Complete","date":"2021-12-03","due":"","owner":"J. Patel","notes":""},{"id":"d9","area":"EQ","parent":"e2","docNo":"VAL-AUTO-OQ-004","type":"OQ","title":"Steam autoclave Operational Qualification Protocol","sops":"SOP-0100, WI-0211","status":"Complete","date":"2021-12-08","due":"","owner":"J. Patel","notes":""},{"id":"d10","area":"EQ","parent":"e2","docNo":"VAL-AUTO-PQ-005","type":"PQ","title":"Steam autoclave Performance Qualification Protocol","sops":"SOP-0100, WI-0211","status":"In review","date":"","due":"2021-12-19","owner":"J. Patel","notes":""},{"id":"d11","area":"EQ","parent":"e2","docNo":"VAL-AUTO-QSR-006","type":"QSR","title":"Steam autoclave Qualification Summary Report","sops":"SOP-0100","status":"Not started","date":"","due":"2021-12-30","owner":"J. Patel","notes":""},{"id":"d12","area":"EQ","parent":"e3","docNo":"VAL-STAB-QPRA-001","type":"QPRA","title":"Stability chamber Qualification Plan and Risk Assessment","sops":"SOP-0100","status":"Complete","date":"2021-12-06","due":"","owner":"M. Chen","notes":""},{"id":"d13","area":"EQ","parent":"e3","docNo":"VAL-STAB-IOQ-002","type":"IOQ","title":"Stability chamber Installation and Operational Qualification Protocol","sops":"SOP-0100, WI-0212","status":"Complete","date":"2021-12-20","due":"","owner":"M. Chen","notes":""},{"id":"d14","area":"EQ","parent":"e3","docNo":"VAL-STAB-PQ-003","type":"PQ","title":"Stability chamber Performance Qualification Protocol","sops":"SOP-0100, WI-0212","status":"Complete","date":"2021-12-18","due":"","owner":"M. Chen","notes":""},{"id":"d15","area":"EQ","parent":"e3","docNo":"VAL-STAB-QSR-004","type":"QSR","title":"Stability chamber Qualification Summary Report","sops":"SOP-0100","status":"Complete","date":"2021-12-09","due":"","owner":"M. Chen","notes":""},{"id":"d16","area":"EQ","parent":"e4","docNo":"VAL-PWS-QPRA-001","type":"QPRA","title":"Purified water system Qualification Plan and Risk Assessment","sops":"SOP-0100","status":"Complete","date":"2021-12-04","due":"","owner":"S. Okafor","notes":""},{"id":"d17","area":"EQ","parent":"e4","docNo":"VAL-PWS-URS-002","type":"URS","title":"Purified water system User Requirements Specification","sops":"SOP-0100","status":"Complete","date":"2021-12-20","due":"","owner":"S. Okafor","notes":""},{"id":"d18","area":"EQ","parent":"e4","docNo":"VAL-PWS-IQ-003","type":"IQ","title":"Purified water system Installation Qualification Protocol","sops":"SOP-0100, WI-0213","status":"Complete","date":"2021-12-11","due":"","owner":"S. Okafor","notes":""},{"id":"d19","area":"EQ","parent":"e4","docNo":"VAL-PWS-OQ-004","type":"OQ","title":"Purified water system Operational Qualification Protocol","sops":"SOP-0100, WI-0213","status":"In progress","date":"","due":"2021-12-27","owner":"S. Okafor","notes":""},{"id":"d20","area":"EQ","parent":"e4","docNo":"VAL-PWS-PQ-005","type":"PQ","title":"Purified water system Performance Qualification Protocol","sops":"SOP-0100, WI-0213","status":"Not started","date":"","due":"2021-12-31","owner":"S. Okafor","notes":""},{"id":"d21","area":"EQ","parent":"e4","docNo":"VAL-PWS-QSR-006","type":"QSR","title":"Purified water system Qualification Summary Report","sops":"SOP-0100","status":"Not started","date":"","due":"2021-12-30","owner":"S. Okafor","notes":""},{"id":"d22","area":"EQ","parent":"e5","docNo":"VAL-TABP-QPRA-001","type":"QPRA","title":"Tablet press Qualification Plan and Risk Assessment","sops":"SOP-0100","status":"Complete","date":"2021-12-15","due":"","owner":"A. Rivera","notes":""},{"id":"d23","area":"EQ","parent":"e5","docNo":"VAL-TABP-URS-002","type":"URS","title":"Tablet press User Requirements Specification","sops":"SOP-0100","status":"Complete","date":"2021-12-01","due":"","owner":"A. Rivera","notes":""},{"id":"d24","area":"EQ","parent":"e5","docNo":"VAL-TABP-IQOQ-003","type":"IQ/OQ","title":"Tablet press Installation and Operational Qualification Protocol","sops":"SOP-0100, WI-0214","status":"In progress","date":"","due":"2021-12-15","owner":"A. Rivera","notes":""},{"id":"d25","area":"EQ","parent":"e5","docNo":"VAL-TABP-QSR-004","type":"QSR","title":"Tablet press Qualification Summary Report","sops":"SOP-0100","status":"Not started","date":"","due":"2021-12-26","owner":"A. Rivera","notes":""},{"id":"d26","area":"EQ","parent":"e6","docNo":"VAL-FBD-QPRA-001","type":"QPRA","title":"Fluid bed dryer Qualification Plan and Risk Assessment","sops":"SOP-0100","status":"Complete","date":"2021-12-04","due":"","owner":"J. Patel","notes":""},{"id":"d27","area":"EQ","parent":"e6","docNo":"VAL-FBD-IOQ-002","type":"IOQ","title":"Fluid bed dryer Installation and Operational Qualification Protocol","sops":"SOP-0100, WI-0215","status":"Complete","date":"2021-12-22","due":"","owner":"J. Patel","notes":""},{"id":"d28","area":"EQ","parent":"e6","docNo":"VAL-FBD-QSR-003","type":"QSR","title":"Fluid bed dryer Qualification Summary Report","sops":"SOP-0100","status":"Complete","date":"2021-12-10","due":"","owner":"J. Patel","notes":""},{"id":"d29","area":"EQ","parent":"e7","docNo":"VAL-BLIS-QPRA-001","type":"QPRA","title":"Blister packaging line Qualification Plan and Risk Assessment","sops":"SOP-0100","status":"Complete","date":"2021-12-01","due":"","owner":"M. Chen","notes":""},{"id":"d30","area":"EQ","parent":"e7","docNo":"VAL-BLIS-URS-002","type":"URS","title":"Blister packaging line User Requirements Specification","sops":"SOP-0100","status":"In review","date":"","due":"2021-12-12","owner":"M. Chen","notes":""},{"id":"d31","area":"EQ","parent":"e7","docNo":"VAL-BLIS-COM-003","type":"COM","title":"Blister packaging line Commissioning Protocol","sops":"SOP-0100, WI-0216","status":"Not started","date":"","due":"2021-12-12","owner":"M. Chen","notes":""},{"id":"d32","area":"EQ","parent":"e8","docNo":"VAL-BAL-QPRA-001","type":"QPRA","title":"Analytical balance Qualification Plan and Risk Assessment","sops":"SOP-0100","status":"Complete","date":"2021-12-02","due":"","owner":"S. Okafor","notes":""},{"id":"d33","area":"EQ","parent":"e8","docNo":"VAL-BAL-IOQ-002","type":"IOQ","title":"Analytical balance Installation and Operational Qualification Protocol","sops":"SOP-0100, WI-0217","status":"Complete","date":"2021-12-20","due":"","owner":"S. Okafor","notes":""},{"id":"d34","area":"EQ","parent":"e8","docNo":"VAL-BAL-QSR-003","type":"QSR","title":"Analytical balance Qualification Summary Report","sops":"SOP-0100","status":"Complete","date":"2021-12-03","due":"","owner":"S. Okafor","notes":""},{"id":"d35","area":"EQ","parent":"e9","docNo":"VAL-EMS-QPRA-001","type":"QPRA","title":"Environmental monitoring system Qualification Plan and Risk Assessment","sops":"SOP-0100","status":"Complete","date":"2021-12-03","due":"","owner":"A. Rivera","notes":""},{"id":"d36","area":"EQ","parent":"e9","docNo":"VAL-EMS-IQOQPQ-002","type":"IQ/OQ/PQ","title":"Environmental monitoring system Installation, Operational and Performance Qualification Protocol","sops":"SOP-0100, WI-0218","status":"Complete","date":"2021-12-28","due":"","owner":"A. Rivera","notes":""},{"id":"d37","area":"EQ","parent":"e9","docNo":"VAL-EMS-QSR-003","type":"QSR","title":"Environmental monitoring system Qualification Summary Report","sops":"SOP-0100","status":"Complete","date":"2021-12-13","due":"","owner":"A. Rivera","notes":""},{"id":"d38","area":"EQ","parent":"e10","docNo":"VAL-LBLP-QPRA-001","type":"QPRA","title":"Label printer Qualification Plan and Risk Assessment","sops":"SOP-0100","status":"Complete","date":"2021-12-09","due":"","owner":"J. Patel","notes":""},{"id":"d39","area":"EQ","parent":"e10","docNo":"VAL-LBLP-IOQ-002","type":"IOQ","title":"Label printer Installation and Operational Qualification Protocol","sops":"SOP-0100, WI-0219","status":"On hold","date":"","due":"","owner":"J. Patel","notes":"Waiting for vendor firmware update"},{"id":"d40","area":"EQ","parent":"e10","docNo":"VAL-LBLP-QSR-003","type":"QSR","title":"Label printer Qualification Summary Report","sops":"SOP-0100","status":"Not started","date":"","due":"","owner":"J. Patel","notes":""},{"id":"d41","area":"PV","parent":"g1","docNo":"VAL-PV-PVP-001","type":"PVP","title":"Process Validation Plan for Product X oral tablets","desc":"","sops":"SOP-0100, SOP-0115","status":"Complete","date":"2021-12-20","due":"","owner":"J. Patel","notes":""},{"id":"d42","area":"PV","parent":"g2","docNo":"VAL-CV-PRT-001","type":"Protocol","title":"Cleaning Validation Protocol, shared granulation equipment","desc":"","sops":"SOP-0100, SOP-0115","status":"Complete","date":"2021-12-18","due":"","owner":"A. Rivera","notes":""},{"id":"d43","area":"PV","parent":"g2","docNo":"VAL-CV-RUN-001","type":"Execution","title":"Cleaning validation runs 1–3","desc":"","sops":"SOP-0100, SOP-0115","status":"Complete","date":"2021-12-14","due":"","owner":"A. Rivera","notes":""},{"id":"d44","area":"PV","parent":"g2","docNo":"VAL-CV-QSR-002","type":"QSR","title":"Cleaning Validation Summary Report","desc":"","sops":"SOP-0100, SOP-0115","status":"Complete","date":"2021-12-05","due":"","owner":"A. Rivera","notes":""},{"id":"d45","area":"PV","parent":"g3","docNo":"VAL-PPQ-PRT-001","type":"PPQ","title":"Granulation and Drying PPQ Protocol","desc":"","sops":"SOP-0100, SOP-0115","status":"Complete","date":"2021-12-24","due":"","owner":"J. Patel","notes":""},{"id":"d46","area":"PV","parent":"g3","docNo":"VAL-PPQ-RUN-001","type":"Execution","title":"PPQ batches 1–3, granulation and drying","desc":"","sops":"SOP-0100, SOP-0115","status":"In progress","date":"","due":"2021-12-05","owner":"J. Patel","notes":""},{"id":"d47","area":"PV","parent":"g3","docNo":"VAL-PPQ-QSR-002","type":"QSR","title":"Granulation and Drying PPQ Summary Report","desc":"","sops":"SOP-0100, SOP-0115","status":"Not started","date":"","due":"2021-12-22","owner":"J. Patel","notes":""},{"id":"d48","area":"PV","parent":"g4","docNo":"VAL-PPQ-PRT-003","type":"PPQ","title":"Compression and Coating PPQ Protocol","desc":"","sops":"SOP-0100, SOP-0115","status":"In review","date":"","due":"2021-12-18","owner":"A. Rivera","notes":""},{"id":"d49","area":"PV","parent":"g4","docNo":"VAL-PPQ-RUN-003","type":"Execution","title":"PPQ batches 1–3, compression and coating","desc":"","sops":"SOP-0100, SOP-0115","status":"Not started","date":"","due":"2021-12-19","owner":"A. Rivera","notes":""},{"id":"d50","area":"PV","parent":"g5","docNo":"VAL-PPQ-PRT-005","type":"PPQ","title":"Blister Packaging PPQ Protocol","desc":"","sops":"SOP-0100, SOP-0115","status":"Not started","date":"","due":"2021-12-12","owner":"J. Patel","notes":""},{"id":"d51","area":"PV","parent":"g6","docNo":"VAL-PV-QSR-001","type":"QSR","title":"Process Validation Report for Product X oral tablets","desc":"","sops":"SOP-0100, SOP-0115","status":"Not started","date":"","due":"2021-12-30","owner":"A. Rivera","notes":""}],"log":[]}</script><script id="code">{
 const $=s=>document.querySelector(s);
-const HEAD="<meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Validation status tracker<\/title><meta name=\"claude:search\" content=\"An editable project status tracker for equipment qualification, process validation and equipment periodic review documents. People update each document's status, dates and owner, add equipment or documents, and set periodic review schedules. It looks like a lab dashboard with a deep blue header of key figures, a qualification lifecycle matrix, a process validation timeline and filterable tables. Also known as a validation master tracker, IQ OQ PQ status board or CQV dashboard.\"><link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin><link href=\"https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500;700&display=swap\" rel=\"stylesheet\"><script src=\"config.js\"><\/script>";
+const HEAD="<meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Validation status tracker<\/title><meta name=\"claude:search\" content=\"An editable project status tracker for equipment qualification, process validation and equipment periodic review documents. People update each document's status, dates and owner, add equipment or documents, and set periodic review schedules. It looks like a lab dashboard with a deep blue header of key figures, a qualification lifecycle matrix, a process validation timeline and filterable tables. Also known as a validation master tracker, IQ OQ PQ status board or CQV dashboard.\"><link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin><link href=\"https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500;700&display=swap\" rel=\"stylesheet\">";
 const STATUSES=['Not started','In progress','In review','Complete','On hold'];
 const SK={'Not started':'ns','In progress':'ip','In review':'ir','Complete':'ok','On hold':'oh'};
 const KN={ok:'complete',ir:'in review',ip:'in progress',ns:'not started',oh:'on hold',late:'overdue'};
@@ -137,21 +125,18 @@ const fstamp=s=>s?fd(s.slice(0,10))+(s.length>10?', '+s.slice(11):''):'';
 const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 
 let S=JSON.parse($('#data').textContent);
-const SEED=JSON.parse(JSON.stringify(S));
-const SITE=!(window.claude&&window.claude.use);
-const CFG=window.VT_CONFIG||{};
-const CLOUD=SITE&&!!(CFG.supabaseUrl&&CFG.supabaseKey);
 let localOnly=false;
-if(!CLOUD)try{const L=JSON.parse(localStorage.getItem('vt-state')||'null');if(L&&L.docs&&(L.updated||'')>(S.updated||'')){S=L;localOnly=true}}catch(e){}
+try{const L=JSON.parse(localStorage.getItem('vt-state')||'null');if(L&&L.docs&&(L.updated||'')>(S.updated||'')){S=L;localOnly=true}}catch(e){}
 let U={tab:'eq',q:'',st:'',ty:'',par:'',ow:''};
 try{Object.assign(U,JSON.parse(sessionStorage.getItem('vt-ui')||'{}'))}catch(e){}
-const h0=location.hash.slice(1);if(['eq','pv','review','log','users'].includes(h0))U.tab=h0;
+const h0=location.hash.slice(1);if(['eq','pv','review','log'].includes(h0))U.tab=h0;
 const keepUI=()=>{try{sessionStorage.setItem('vt-ui',JSON.stringify(U))}catch(e){}};
 
 const art=window.claude&&window.claude.use?Promise.resolve(window.claude.use('artifact')).catch(()=>null):Promise.resolve(null);
 const dls=window.claude&&window.claude.use?Promise.resolve(window.claude.use('downloads')).catch(()=>null):Promise.resolve(null);
 
-let META;const setMeta=()=>{META=Object.assign({"kick":"Qualification and validation life cycle","sop":"SOP","sopName":"Qualification and Validation Procedure","plan":"VMP","planName":"Site Validation Master Plan","asOfLabel":"Status as of","pvNote":"Approval dates for each work package.","source":"Documents are tracked here; approved records stay in the document management system."},S.meta||{})};setMeta();
+const SITE=!(window.claude&&window.claude.use);
+const META=Object.assign({"kick":"Qualification and validation life cycle","sop":"SOP","sopName":"Qualification and Validation Procedure","plan":"VMP","planName":"Site Validation Master Plan","asOfLabel":"Status as of","pvNote":"Approval dates for each work package.","source":"Documents are tracked here; approved records stay in the document management system."},S.meta||{});
 const eqById=id=>S.equipment.find(e=>e.id===id);
 const gById=id=>S.groups.find(g=>g.id===id);
 const parentOf=d=>d.area==='EQ'?eqById(d.parent):gById(d.parent);
@@ -180,7 +165,6 @@ function top(){
    <div class="kpi${R.some(r=>r.f==='late')?' hot':''}"><span class="n">${due}</span><span class="l">periodic reviews due in 90 days or overdue · ${unset} not scheduled</span></div>
   </div>
   <div class="save" id="save" role="status">${esc(S.updated?(localOnly?'Saved in this browser only, ':'Last saved ')+fstamp(S.updated):(SITE?'No edits yet. Changes you make are saved in this browser.':'No edits yet. Changes you make here are saved to this page.'))}${SITE&&localOnly?' <button class="sm" data-act="reset" style="color:#fff;border-color:#b9c6e8">Reset to original data</button>':''}</div>
-  ${CLOUD&&ME?userBar():''}
   </div></header>`;
 }
 
@@ -222,11 +206,10 @@ function side(){
 }
 
 /* ---------- work area ---------- */
-const TABS0=[['eq','Equipment qualification'],['pv','Process validation'],['review','Periodic review'],['log','Change log']];
-const tabs=()=>isAdmin()?TABS0.concat([['users','Users']]):TABS0;
+const TABS=[['eq','Equipment qualification'],['pv','Process validation'],['review','Periodic review'],['log','Change log']];
 function work(){
   return `<section class="band work" id="work"><div class="wrap"><h2>Tracker</h2>
-  <div class="tabs" role="tablist">${tabs().map(([k,l])=>`<button role="tab" id="tab-${k}" aria-selected="${U.tab===k}" data-act="tab" data-id="${k}">${l}</button>`).join('')}</div>
+  <div class="tabs" role="tablist">${TABS.map(([k,l])=>`<button role="tab" id="tab-${k}" aria-selected="${U.tab===k}" data-act="tab" data-id="${k}">${l}</button>`).join('')}</div>
   <div id="pane"></div></div></section>`;
 }
 function filtersBar(area){
@@ -288,22 +271,18 @@ function reviewPane(){
 }
 function logPane(){
   const L=[...S.log].reverse();
-  return L.length?`<ul class="log">${L.map(x=>`<li><time>${esc(fstamp(x.t))}</time><span>${esc(x.m)}${x.by?`<span class="sub2">${esc(x.by)}</span>`:''}</span></li>`).join('')}</ul>`:'<p class="empty">No changes yet. Each edit made here is listed with its time.</p>';
+  return L.length?`<ul class="log">${L.map(x=>`<li><time>${esc(fstamp(x.t))}</time><span>${esc(x.m)}</span></li>`).join('')}</ul>`:'<p class="empty">No changes yet. Each edit made here is listed with its time.</p>';
 }
 function renderPane(){
   const p=$('#pane');if(!p)return;
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.id===U.tab));
   if(U.tab==='eq'||U.tab==='pv'){p.innerHTML=filtersBar(U.tab==='eq'?'EQ':'PV');renderTable()}
-  else if(U.tab==='users'&&isAdmin())p.innerHTML=usersPane();
   else p.innerHTML=U.tab==='review'?reviewPane():logPane();
-  lockRO();
 }
-function renderTable(){const t=$('#tbl');if(t)t.innerHTML=docTable(U.tab==='eq'?'EQ':'PV');lockRO()}
-function lockRO(){document.body.classList.toggle('ro',RO);if(RO)document.querySelectorAll('#pane select[data-doc],#pane [data-eq]').forEach(e=>e.disabled=true)}
+function renderTable(){const t=$('#tbl');if(t)t.innerHTML=docTable(U.tab==='eq'?'EQ':'PV')}
 function render(){
-  if(CLOUD&&!READY){renderAuth();return}
   $('#app').innerHTML=top()+`<main class="band"><div class="wrap grid2">${matrix()}${side()}</div></main>`+work()+
-  `<footer class="band"><div class="wrap">${esc(META.source)}${CLOUD?' Changes are saved to the shared database for everyone with access.':SITE?' Edits are saved in your own browser only.':''}</div></footer><dialog id="dlg"></dialog>`;
+  `<footer class="band"><div class="wrap">${esc(META.source)}</div></footer><dialog id="dlg"></dialog>`;
   renderPane();
 }
 
@@ -312,18 +291,17 @@ let timer=null,RO=false;
 const setSave=(t,w)=>{const s=$('#save');if(s){s.textContent=t;s.classList.toggle('warn',!!w)}};
 function hasUndo(){try{return !!sessionStorage.getItem('vt-undo')}catch(e){return false}}
 function change(msg,fn){
-  if(RO){setSave(CLOUD?'Your role can view the tracker but not change it.':'View only: you cannot save changes to this page',1);return}
+  if(RO){setSave('View only: you cannot save changes to this page',1);return}
   const prev=JSON.stringify(S);fn();
   try{sessionStorage.setItem('vt-undo',JSON.stringify({s:prev,m:msg}))}catch(e){}
-  S.updated=stamp();S.log.push(CLOUD&&ME?{t:S.updated,m:msg,by:ME.email}:{t:S.updated,m:msg});if(S.log.length>400)S.log.splice(0,S.log.length-400);
+  S.updated=stamp();S.log.push({t:S.updated,m:msg});if(S.log.length>400)S.log.splice(0,S.log.length-400);
   render();queue();
 }
-function queue(){DIRTY=true;clearTimeout(timer);setSave('Saving…');timer=setTimeout(save,900)}
+function queue(){clearTimeout(timer);setSave('Saving…');timer=setTimeout(save,900)}
 function build(){
   return '<!DOCTYPE html>\n<html lang="en"><head>'+HEAD+'<style id="css">'+$('#css').textContent+'</style></head><body><div id="app"></div><script id="data" type="application/json">'+JSON.stringify(S).replace(/</g,'\\u003c')+'<\/script><script id="code">'+$('#code').textContent+'<\/script></body></html>';
 }
 async function save(){
-  if(CLOUD){SAVING=SAVING.then(cloudSave);return SAVING}
   try{sessionStorage.setItem('vt-scroll',String(scrollY))}catch(e){}
   const a=await art;
   if(!a){try{localStorage.setItem('vt-state',JSON.stringify(S));localOnly=true;setSave('Saved in this browser only')}catch(e){setSave('Could not save changes',1)}return}
@@ -334,11 +312,10 @@ async function save(){
     else setSave('Save failed: '+c,1)}
 }
 function undo(){
-  if(RO)return;
   let u;try{u=JSON.parse(sessionStorage.getItem('vt-undo')||'null')}catch(e){}
   if(!u)return;const log=S.log;S=JSON.parse(u.s);S.log=log;
   try{sessionStorage.removeItem('vt-undo')}catch(e){}
-  S.updated=stamp();S.log.push(CLOUD&&ME?{t:S.updated,m:'Undid: '+u.m,by:ME.email}:{t:S.updated,m:'Undid: '+u.m});render();queue();
+  S.updated=stamp();S.log.push({t:S.updated,m:'Undid: '+u.m});render();queue();
 }
 
 /* ---------- dialogs ---------- */
@@ -395,170 +372,6 @@ function openExport(){
   dlg().showModal();
 }
 
-/* ---------- shared tracker with sign-in (Supabase; GitHub site only) ---------- */
-const SUPA_JS='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
-const SUPA_SRI='sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o';
-let sb=null,ME=null,READY=false,VER=0,SAVING=Promise.resolve(),DIRTY=false,PEOPLE=[],INVITES=[];
-const AUTH={mode:'signin',msg:'',warn:false,busy:false};
-const ROLES={viewer:'Viewer',editor:'Editor',admin:'Admin',pending:'No access'};
-function isAdmin(){return CLOUD&&!!ME&&ME.role==='admin'}
-const RECOVERY=/type=recovery/.test(location.hash);
-const siteUrl=()=>location.origin+location.pathname;
-const okEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e||'');
-const shortDate=s=>s?fd(String(s).slice(0,10)):'';
-
-function userBar(){return `<div class="who"><span>Signed in as <b>${esc(ME.email)}</b> · ${esc(ROLES[ME.role]||ME.role)}</span><button class="sm inv" data-act="signout">Sign out</button></div>`}
-
-function renderAuth(){
-  const m=AUTH.mode;
-  const title={signin:'Sign in',signup:'Create an account',forgot:'Reset your password',newpass:'Choose a new password',pending:'Waiting for approval',nodata:'Tracker not set up yet',loading:'Loading'}[m];
-  let body='';
-  if(m==='loading')body='<p class="note">Connecting to the shared tracker…</p>';
-  else if(m==='pending')body=`<p>Your account <b>${esc(ME&&ME.email)}</b> is set up. An admin needs to approve it before you can see the tracker.</p><p class="note">Ask an admin to approve you in the Users tab, then check again.</p><div class="acts" style="justify-content:flex-start"><button class="b p" data-act="reload">Check again</button><button class="b" data-act="signout">Sign out</button></div>`;
-  else if(m==='nodata')body=`<p>The tracker has no data yet. An admin needs to sign in once to set it up.</p><div class="acts" style="justify-content:flex-start"><button class="b p" data-act="reload">Check again</button><button class="b" data-act="signout">Sign out</button></div>`;
-  else{
-    const em=m==='newpass'?'':`<label class="w">Email<input id="au-email" type="email" autocomplete="email" required></label>`;
-    const pw=m==='forgot'?'':`<label class="w">${m==='newpass'?'New password (at least 8 characters)':'Password'}<input id="au-pass" type="password" minlength="8" autocomplete="${m==='signin'?'current-password':'new-password'}" required></label>`;
-    const btn={signin:'Sign in',signup:'Create account',forgot:'Send reset link',newpass:'Save password'}[m];
-    const links=m==='signin'?`<button type="button" class="lk" data-act="amode" data-id="signup">Create an account</button><button type="button" class="lk" data-act="amode" data-id="forgot">Forgot password?</button>`:m==='newpass'?'':`<button type="button" class="lk" data-act="amode" data-id="signin">Back to sign in</button>`;
-    body=`<form id="authform" novalidate><div class="fg">${em}${pw}</div>${m==='signup'?'<p class="note">If an admin added your email, you get your role as soon as you confirm your email. Otherwise an admin approves your account first.</p>':''}<div class="acts" style="justify-content:space-between;align-items:center"><span class="lks">${links}</span><button class="b p" type="submit">${btn}</button></div></form>`;
-  }
-  $('#app').innerHTML=`<header class="band top"><div class="wrap"><p class="kick">${esc(META.kick)}</p><h1>Validation status tracker</h1><p class="sub">A shared tracker for equipment qualification, process validation and periodic reviews. Sign in to view or update it.</p></div></header>
-  <main class="band"><div class="wrap"><div class="panel auth"><h2>${title}</h2>${body}<p class="note" id="aumsg" role="status"></p></div></div></main>`;
-  amsg(AUTH.msg,AUTH.warn);
-  const e=$('#au-email')||$('#au-pass');if(e)e.focus();
-}
-function amsg(t,w){AUTH.msg=t;AUTH.warn=!!w;const x=$('#aumsg');if(x){x.textContent=t;x.classList.toggle('bad',!!w)}}
-
-function loadLib(){return new Promise((ok,no)=>{if(window.supabase&&window.supabase.createClient)return ok();const t=document.createElement('script');t.src=SUPA_JS;t.integrity=SUPA_SRI;t.crossOrigin='anonymous';t.onload=ok;t.onerror=()=>no(new Error('Could not load the sign-in library. Check your internet connection and reload.'));document.head.appendChild(t)})}
-
-async function cloudBoot(){
-  AUTH.mode='loading';renderAuth();
-  try{await loadLib()}catch(e){AUTH.mode='signin';AUTH.msg=e.message;AUTH.warn=true;renderAuth();return}
-  sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit'}});
-  sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY'){READY=false;AUTH.mode='newpass';AUTH.msg='';setTimeout(renderAuth,0)}});
-  const {data}=await sb.auth.getSession();
-  if(RECOVERY&&data.session){AUTH.mode='newpass';renderAuth();return}
-  if(data.session)await afterSignIn();else{AUTH.mode='signin';renderAuth()}
-}
-async function afterSignIn(){
-  AUTH.mode='loading';AUTH.msg='';renderAuth();
-  const {data:{user}}=await sb.auth.getUser();
-  if(!user){AUTH.mode='signin';renderAuth();return}
-  const {data:p,error}=await sb.from('profiles').select('id,email,role').eq('id',user.id).maybeSingle();
-  if(error){AUTH.mode='signin';AUTH.msg='Could not read your account: '+error.message;AUTH.warn=true;renderAuth();return}
-  ME=p||{id:user.id,email:user.email||'',role:'pending'};
-  if(ME.role==='pending'){AUTH.mode='pending';renderAuth();return}
-  RO=ME.role==='viewer';
-  if(!await loadTracker())return;
-  if(isAdmin())await loadPeople();
-  if(U.tab==='users'&&!isAdmin())U.tab='eq';
-  READY=true;AUTH.msg='';render();
-  setSave(RO?'You can view this tracker. Ask an admin for editor access to make changes.':'Changes save automatically for everyone with access.');
-}
-async function loadTracker(){
-  const {data:row,error}=await sb.from('tracker').select('data,version').eq('id',1).maybeSingle();
-  if(error){AUTH.mode='signin';AUTH.msg='Could not load the tracker: '+error.message;AUTH.warn=true;renderAuth();return false}
-  if(!row){
-    if(!isAdmin()){AUTH.mode='nodata';renderAuth();return false}
-    const first=JSON.parse(JSON.stringify(SEED));first.updated=stamp();first.log=[{t:first.updated,m:'Shared tracker set up with the starting data',by:ME.email}];
-    const {data:v,error:e2}=await sb.rpc('save_tracker',{p_data:first,p_version:0});
-    if(e2&&/conflict/.test(e2.message))return loadTracker();
-    if(e2){AUTH.mode='signin';AUTH.msg='Could not set up the tracker: '+e2.message;AUTH.warn=true;renderAuth();return false}
-    S=first;VER=v;setMeta();return true;
-  }
-  S=row.data;VER=row.version;setMeta();return true;
-}
-async function cloudSave(){
-  const {data:v,error}=await sb.rpc('save_tracker',{p_data:S,p_version:VER});
-  if(!error){VER=v;DIRTY=false;setSave('Saved for everyone, '+fstamp(S.updated));return}
-  DIRTY=false;
-  const msg=error.message||String(error);
-  if(/conflict/.test(msg)){if(await loadTracker()){render();setSave('Someone else saved a change at the same moment. This is their latest version, and your last change was not saved: please make it again.',1)}}
-  else if(/not allowed/.test(msg)){RO=true;render();setSave('Your role can view the tracker but not change it.',1)}
-  else setSave('Save failed: '+msg,1);
-}
-// Picks up other people's changes when this tab comes back into view.
-async function refresh(){
-  if(!CLOUD||!READY||DIRTY)return;
-  const {data:row}=await sb.from('tracker').select('version').eq('id',1).maybeSingle();
-  if(row&&row.version!==VER&&!DIRTY){await SAVING;if(await loadTracker()){render();setSave('Updated with the latest changes.')}}
-  if(isAdmin()&&U.tab==='users'){await loadPeople();renderPane()}
-}
-addEventListener('focus',refresh);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refresh()});
-
-async function loadPeople(){
-  const [a,b]=await Promise.all([sb.from('profiles').select('id,email,role,created_at').order('email'),sb.from('invites').select('email,role,created_at').order('email')]);
-  PEOPLE=a.data||[];INVITES=b.data||[];
-}
-function usersPane(){
-  const pend=PEOPLE.filter(p=>p.role==='pending'),act=PEOPLE.filter(p=>p.role!=='pending');
-  const sel=p=>`<select id="role-${esc(p.id)}" data-uid="${esc(p.id)}" aria-label="Role for ${esc(p.email)}"${p.id===ME.id?' disabled':''}>${['viewer','editor','admin','pending'].map(r=>`<option value="${r}"${p.role===r?' selected':''}>${ROLES[r]}</option>`).join('')}</select>`;
-  return `<div class="grid2 users">
-  <div class="panel"><h3>Give someone access</h3>
-   <p class="note">Add their email and choose a role. Then send them the link below and ask them to create an account with that email. They get the role as soon as they confirm their email.</p>
-   <p class="note"><a href="${esc(siteUrl())}">${esc(siteUrl())}</a></p>
-   <form id="invform" class="bar2"><input id="inv-email" type="email" placeholder="name@company.com" aria-label="Email" required style="flex:1 1 220px"><select id="inv-role" aria-label="Role"><option value="viewer">Viewer</option><option value="editor" selected>Editor</option><option value="admin">Admin</option></select><button class="b p" type="submit">Add</button></form>
-   <p class="note" id="umsg" role="status"></p>
-   ${INVITES.length?`<h3>Invited, no account yet</h3><div class="scroll"><table><thead><tr><th>Email</th><th>Role</th><th>Added</th><th></th></tr></thead><tbody>${INVITES.map(i=>`<tr><td>${esc(i.email)}</td><td>${esc(ROLES[i.role]||i.role)}</td><td>${esc(shortDate(i.created_at))}</td><td><button class="sm" data-act="uninvite" data-id="${esc(i.email)}">Remove</button></td></tr>`).join('')}</tbody></table></div>`:''}
-  </div>
-  <div class="panel"><h3>Waiting for approval${pend.length?` (${pend.length})`:''}</h3>
-   ${pend.length?`<p class="note">These people created an account without an invitation.</p><div class="scroll"><table><thead><tr><th>Email</th><th>Signed up</th><th>Approve as</th></tr></thead><tbody>${pend.map(p=>`<tr><td>${esc(p.email)}</td><td>${esc(shortDate(p.created_at))}</td><td><div class="acts" style="justify-content:flex-start"><button class="sm" data-act="setrole" data-id="${esc(p.id)}" data-role="viewer">Viewer</button><button class="sm" data-act="setrole" data-id="${esc(p.id)}" data-role="editor">Editor</button></div></td></tr>`).join('')}</tbody></table></div>`:'<p class="note">Nobody is waiting. People who create an account without an invitation appear here.</p>'}
-  </div></div>
-  <h3 style="margin-top:28px">People with access</h3>
-  <p class="note">Viewer reads the tracker. Editor also changes it. Admin also manages people on this tab. Choose No access to remove someone. You cannot change your own role.</p>
-  <div class="scroll"><table class="stack"><thead><tr><th>Email</th><th>Role</th><th>Since</th></tr></thead><tbody>${act.map(p=>`<tr><td>${esc(p.email)}${p.id===ME.id?'<span class="sub2">You</span>':''}</td><td>${sel(p)}</td><td>${esc(shortDate(p.created_at))}</td></tr>`).join('')}</tbody></table></div>`;
-}
-function umsg(t,w){const x=$('#umsg');if(x){x.textContent=t;x.classList.toggle('bad',!!w)}}
-async function setRole(id,role){
-  const p=PEOPLE.find(x=>x.id===id);
-  const {data,error}=await sb.from('profiles').update({role}).eq('id',id).select('id');
-  await loadPeople();renderPane();
-  if(error||!data||!data.length)umsg('Could not change the role'+(error?': '+error.message:'.'),1);
-  else umsg(`${p?p.email:'That person'} now has: ${ROLES[role]}.`);
-}
-document.addEventListener('submit',async ev=>{
-  if(!CLOUD)return;
-  if(ev.target.id==='authform'){
-    ev.preventDefault();if(AUTH.busy)return;
-    const m=AUTH.mode,em=(($('#au-email')||{}).value||'').trim(),pw=($('#au-pass')||{}).value||'';
-    if(m!=='newpass'&&!okEmail(em)){amsg('Enter a valid email address.',1);return}
-    if(m!=='forgot'&&pw.length<8){amsg('Use a password of at least 8 characters.',1);return}
-    AUTH.busy=true;amsg('Working…');const btn=$('#authform button[type=submit]');if(btn)btn.disabled=true;
-    try{
-      if(m==='signin'){const {error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)throw error;AUTH.busy=false;await afterSignIn()}
-      else if(m==='signup'){const {data,error}=await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:siteUrl()}});if(error)throw error;AUTH.busy=false;
-        if(data.session)await afterSignIn();else{AUTH.mode='signin';AUTH.msg='Check your email and click the confirmation link. Then sign in here.';AUTH.warn=false;renderAuth()}}
-      else if(m==='forgot'){const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:siteUrl()});if(error)throw error;AUTH.busy=false;AUTH.mode='signin';AUTH.msg='If that email has an account, a reset link is on its way.';AUTH.warn=false;renderAuth()}
-      else if(m==='newpass'){const {error}=await sb.auth.updateUser({password:pw});if(error)throw error;AUTH.busy=false;history.replaceState(null,'',siteUrl());await afterSignIn();if(READY)setSave('Password changed.')}
-    }catch(e){AUTH.busy=false;const t=(e&&e.message)||String(e);amsg(/failed to fetch|networkerror|load failed/i.test(t)?'Could not reach the sign-in server. Check your internet connection and try again.':t,1);if(btn)btn.disabled=false}
-    return;
-  }
-  if(ev.target.id==='invform'){
-    ev.preventDefault();if(!isAdmin())return;
-    const em=$('#inv-email').value.trim().toLowerCase(),role=$('#inv-role').value;
-    if(!okEmail(em)){umsg('Enter a valid email address.',1);return}
-    const ex=PEOPLE.find(p=>p.email===em);
-    if(ex){umsg(`${em} already has an account. Change their role in the list below.`,1);return}
-    if(INVITES.some(i=>i.email===em))await sb.from('invites').delete().eq('email',em);
-    const {error}=await sb.from('invites').insert({email:em,role});
-    await loadPeople();renderPane();
-    if(error)umsg('Could not add the invitation: '+error.message,1);
-    else umsg(`Added ${em} as ${ROLES[role]}. Send them the link above and ask them to create an account with this email.`);
-  }
-});
-document.addEventListener('click',async ev=>{
-  const b=ev.target.closest('[data-act]');if(!b||!CLOUD)return;const a=b.dataset.act;
-  if(a==='amode'){AUTH.mode=b.dataset.id;AUTH.msg='';renderAuth()}
-  else if(a==='signout'){try{await sb.auth.signOut()}catch(e){}try{sessionStorage.removeItem('vt-undo')}catch(e){}ME=null;READY=false;RO=false;AUTH.mode='signin';AUTH.msg='You are signed out.';AUTH.warn=false;renderAuth()}
-  else if(a==='reload')await afterSignIn();
-  else if(a==='setrole'){b.disabled=true;await setRole(b.dataset.id,b.dataset.role)}
-  else if(a==='uninvite'){const {error}=await sb.from('invites').delete().eq('email',b.dataset.id);await loadPeople();renderPane();umsg(error?'Could not remove the invitation: '+error.message:'Invitation removed.',!!error)}
-  else if(a==='tab'&&b.dataset.id==='users'&&isAdmin()){await loadPeople();renderPane()}
-});
-document.addEventListener('change',ev=>{const t=ev.target;if(CLOUD&&t.dataset.uid&&isAdmin()){t.disabled=true;setRole(t.dataset.uid,t.value)}});
-
 /* ---------- events ---------- */
 document.addEventListener('click',async ev=>{
   const b=ev.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id;
@@ -593,11 +406,11 @@ document.addEventListener('change',ev=>{
   if(t.id==='f-st'||t.id==='f-ty'||t.id==='f-par'||t.id==='f-ow'){U[t.id.slice(2)]=t.value;keepUI();renderTable()}
 });
 document.addEventListener('input',ev=>{if(ev.target.id==='q'){U.q=ev.target.value;keepUI();renderTable()}});
-addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(tabs().some(t=>t[0]===k)){U.tab=k;keepUI();renderPane()}});
+addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(TABS.some(t=>t[0]===k)){U.tab=k;keepUI();renderPane()}});
 const stackLabels=new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const tb=c.closest('table');c.dataset.l=(tb&&tb.rows[0].cells[i]&&tb.rows[0].cells[i].textContent)||''}});
 stackLabels.observe(document.body,{childList:true,subtree:true});
 
-if(CLOUD)cloudBoot();else render();
+render();
 try{const y=sessionStorage.getItem('vt-scroll');if(y){sessionStorage.removeItem('vt-scroll');requestAnimationFrame(()=>scrollTo(0,+y))}}catch(e){}
 }
 </script></body></html>
