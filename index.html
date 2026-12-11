@@ -127,7 +127,7 @@ const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 let S=JSON.parse($('#data').textContent);
 let localOnly=false;
 try{const L=JSON.parse(localStorage.getItem('vt-state')||'null');if(L&&L.docs&&(L.updated||'')>(S.updated||'')){S=L;localOnly=true}}catch(e){}
-let U={tab:'eq',q:'',st:'',ty:'',par:''};
+let U={tab:'eq',q:'',st:'',ty:'',par:'',ow:''};
 try{Object.assign(U,JSON.parse(sessionStorage.getItem('vt-ui')||'{}'))}catch(e){}
 const h0=location.hash.slice(1);if(['eq','pv','review','log'].includes(h0))U.tab=h0;
 const keepUI=()=>{try{sessionStorage.setItem('vt-ui',JSON.stringify(U))}catch(e){}};
@@ -136,7 +136,7 @@ const art=window.claude&&window.claude.use?Promise.resolve(window.claude.use('ar
 const dls=window.claude&&window.claude.use?Promise.resolve(window.claude.use('downloads')).catch(()=>null):Promise.resolve(null);
 
 const SITE=!(window.claude&&window.claude.use);
-const META=Object.assign({kick:'Atlanta site · Qualification and validation life cycle',sop:'SOP-00026',sopName:'Qualification and Validation Procedure',plan:'PRA-00005',planName:'Site Validation Master Plan',asOfLabel:'Workbook status as of',pvNote:'Approval dates for each work package, 14 mL syringe G-System.',source:'Source: Qualification and Validation Projects Activities Status workbook (Equipment Qualification & SOP, Process Validation, Equipment Periodic Review sheets). Documents are tracked here; the approved records stay in the d.3 system.'},S.meta||{});
+const META=Object.assign({"kick":"Qualification and validation life cycle","sop":"SOP","sopName":"Qualification and Validation Procedure","plan":"VMP","planName":"Site Validation Master Plan","asOfLabel":"Status as of","pvNote":"Approval dates for each work package.","source":"Documents are tracked here; approved records stay in the document management system."},S.meta||{});
 const eqById=id=>S.equipment.find(e=>e.id===id);
 const gById=id=>S.groups.find(g=>g.id===id);
 const parentOf=d=>d.area==='EQ'?eqById(d.parent):gById(d.parent);
@@ -215,6 +215,8 @@ function work(){
 function filtersBar(area){
   const ds=S.docs.filter(d=>d.area===area);
   const types=[...new Set(ds.map(d=>d.type))].filter(Boolean).sort();
+  const owners=[...new Set(ds.map(d=>(d.owner||'').trim()))].filter(Boolean).sort((a,b)=>a.localeCompare(b));
+  if(U.ow&&U.ow!=='__none__'&&!owners.includes(U.ow))U.ow='';
   const pars=area==='EQ'?S.equipment:S.groups;
   const opt=(v,l,sel)=>`<option value="${esc(v)}"${sel===v?' selected':''}>${esc(l)}</option>`;
   return `<div class="bar2">
@@ -222,6 +224,7 @@ function filtersBar(area){
    <select id="f-st" aria-label="Status">${opt('','All statuses',U.st)}${STATUSES.map(s=>opt(s,s,U.st)).join('')}${opt('late','Overdue',U.st)}</select>
    <select id="f-ty" aria-label="Document type">${opt('','All types',U.ty)}${types.map(t=>opt(t,t,U.ty)).join('')}</select>
    <select id="f-par" aria-label="${area==='EQ'?'Equipment':'Work package'}">${opt('',area==='EQ'?'All equipment':'All work packages',U.par)}${pars.map(p=>opt(p.id,p.name,U.par)).join('')}</select>
+   <select id="f-ow" aria-label="Owner">${opt('','All owners',U.ow)}${owners.map(o=>opt(o,o,U.ow)).join('')}${ds.some(d=>!d.owner)?opt('__none__','No owner',U.ow):''}</select>
   </div><div class="bar2">
    <button class="b p" data-act="newdoc" data-id="">Add document</button>
    <button class="b" data-act="newpar" data-id="${area}">${area==='EQ'?'Add equipment':'Add work package'}</button>
@@ -234,6 +237,7 @@ function match(d){
   if(U.st){if(U.st==='late'){if(!late(d))return false}else if(d.status!==U.st)return false}
   if(U.ty&&d.type!==U.ty)return false;
   if(U.par&&d.parent!==U.par)return false;
+  if(U.ow){if(U.ow==='__none__'){if((d.owner||'').trim())return false}else if((d.owner||'').trim()!==U.ow)return false}
   if(U.q){const q=U.q.toLowerCase();if(![d.docNo,d.title,d.sops,d.type,d.owner,d.notes,d.desc,pname(d)].join(' ').toLowerCase().includes(q))return false}
   return true;
 }
@@ -241,7 +245,7 @@ function docTable(area){
   const pars=area==='EQ'?S.equipment:S.groups;let shown=0;
   const body=pars.map(p=>{
     const all=docsOf(p.id),m=all.filter(match);
-    if(!m.length&&(U.q||U.st||U.ty||(U.par&&U.par!==p.id)))return '';
+    if(!m.length&&(U.q||U.st||U.ty||U.ow||(U.par&&U.par!==p.id)))return '';
     shown+=m.length;
     const dn=all.filter(d=>d.status==='Complete').length;
     return `<tr class="gh"><td colspan="8" data-l=""><div class="gl"><strong>${esc(p.name)}</strong><em>${dn} of ${all.length} complete</em><span class="sp"></span><button class="sm" data-act="newdoc" data-id="${esc(p.id)}">Add document</button><button class="sm" data-act="editpar" data-id="${esc(p.id)}">Rename or delete</button></div></td></tr>`+
@@ -250,7 +254,7 @@ function docTable(area){
       <td>${esc(fd(d.date))||'—'}</td><td>${d.due?`<span class="${late(d)?'late':''}">${esc(fd(d.due))}${late(d)?' · overdue':''}</span>`:'—'}</td><td>${esc(d.owner)||'—'}</td>
       <td><button class="sm" data-act="editdoc" data-id="${esc(d.id)}">Edit</button></td></tr>`).join('');
   }).join('');
-  if(!shown&&(U.q||U.st||U.ty||U.par))return `<div class="empty">No documents match these filters. <button class="b" data-act="clear">Clear filters</button></div>`;
+  if(!shown&&(U.q||U.st||U.ty||U.ow||U.par))return `<div class="empty">No documents match these filters. <button class="b" data-act="clear">Clear filters</button></div>`;
   return `<div class="scroll"><table class="stack"><thead><tr><th>Document</th><th>Type</th><th>Title</th><th>Status</th><th>Completed</th><th>Due</th><th>Owner</th><th>Edit</th></tr></thead><tbody>${body}</tbody></table></div>`;
 }
 function reviewPane(){
@@ -372,8 +376,8 @@ function openExport(){
 document.addEventListener('click',async ev=>{
   const b=ev.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id;
   if(a==='tab'){U.tab=id;keepUI();history.replaceState(null,'','#'+id);renderPane()}
-  else if(a==='focus'){U.tab='eq';U.par=id;U.q='';U.st='';U.ty='';keepUI();history.replaceState(null,'','#eq');renderPane();$('#work').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
-  else if(a==='clear'){U.q=U.st=U.ty=U.par='';keepUI();renderPane()}
+  else if(a==='focus'){U.tab='eq';U.par=id;U.q='';U.st='';U.ty='';U.ow='';keepUI();history.replaceState(null,'','#eq');renderPane();$('#work').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+  else if(a==='clear'){U.q=U.st=U.ty=U.par=U.ow='';keepUI();renderPane()}
   else if(a==='newdoc')openDoc('',id);
   else if(a==='editdoc')openDoc(id);
   else if(a==='newpar')openPar('',id);
@@ -399,7 +403,7 @@ document.addEventListener('change',ev=>{
   if(t.id==='imp'&&t.files[0]){const m=$('#exmsg');t.files[0].text().then(txt=>{let n;try{n=JSON.parse(txt)}catch(e){}
       if(!n||!Array.isArray(n.docs)||!Array.isArray(n.equipment)||!Array.isArray(n.groups)){m.textContent='That file is not a tracker backup.';return}
       dlg().close();change(`Imported backup ${t.files[0].name} (${n.docs.length} documents)`,()=>{const log=S.log;S=n;S.log=Array.isArray(n.log)?n.log:log})});return}
-  if(t.id==='f-st'||t.id==='f-ty'||t.id==='f-par'){U[t.id.slice(2)]=t.value;keepUI();renderTable()}
+  if(t.id==='f-st'||t.id==='f-ty'||t.id==='f-par'||t.id==='f-ow'){U[t.id.slice(2)]=t.value;keepUI();renderTable()}
 });
 document.addEventListener('input',ev=>{if(ev.target.id==='q'){U.q=ev.target.value;keepUI();renderTable()}});
 addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(TABS.some(t=>t[0]===k)){U.tab=k;keepUI();renderPane()}});
